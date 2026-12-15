@@ -17,12 +17,15 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="robots" content="index, follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="manifest" href="manifest.json">
   <meta name="description" content="Discover Kerala with Naatilevide. Explore beautiful tourist destinations, hidden places, waterfalls, hill stations and travel guides across Kerala.">
+  <link rel="canonical" href="https://www.naatilevide.in/">
   <title>Naatilevide? – Explore Kerala Tourism, Hidden Places & Travel Destinations</title>
 
-  <!-- Favicon: inline SVG, so no separate file is required -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231d493b'/%3E%3Cpath d='M16 44V20h8v4c2-3 5-5 9-5 7 0 11 5 11 12v13h-8V32c0-4-2-6-5-6s-6 3-6 7v11z' fill='%23f4f5ef'/%3E%3Ccircle cx='49' cy='17' r='5' fill='%23e57b4c'/%3E%3C/svg%3E">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="shortcut icon" href="/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -306,7 +309,7 @@
        2) Replace ca-pub-XXXXXXXXXXXXXXXX with your own publisher ID.
        3) Add your real ad slot ID to each ins.adsbygoogle block below.
        4) Do not click your own ads or encourage users to click them.
-       The ad areas below are placeholders until you add approved AdSense code. -->
+       Keep ad units out of the page until Google approves the site and real slot IDs are available. -->
 <style>
     /* Branded first-load screen */
     .site-preloader{
@@ -1091,7 +1094,7 @@
   </div>
   <aside class="install-prompt" id="installPrompt" aria-live="polite" aria-label="Install Naatilevide app">
     <div class="install-prompt-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/><rect x="4" y="3" width="16" height="18" rx="4"/></svg></div>
-    <div class="install-prompt-copy"><strong>Install Naatilevide</strong><span>Get a faster Kerala travel app experience.</span></div>
+    <div class="install-prompt-copy"><strong id="installPromptTitle">Install Naatilevide</strong><span id="installPromptText">Get a faster Kerala travel app experience.</span></div>
     <button class="install-prompt-action" id="installAppButton" type="button">Install</button>
     <button class="install-prompt-close" id="dismissInstallButton" type="button" aria-label="Dismiss install suggestion">×</button>
   </aside>
@@ -1126,7 +1129,6 @@
   <main>
     <section class="hero hero-fullscreen">
       <video class="hero-fullscreen-video" autoplay muted loop playsinline preload="auto" poster="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1800&q=85" aria-label="Kerala landscape background video">
-        <source src="videos/kerala-backwaters.mp4" type="video/mp4">
       </video>
       <div class="hero-video-overlay"></div>
       <div class="container hero-grid">
@@ -1169,7 +1171,6 @@
         </div>
         <div class="tool-nav"><button type="button" id="listViewBtn"><svg class="view-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/></svg>List view</button><button type="button" id="cardViewBtn"><svg class="view-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>Card view</button><a href="#map"><svg class="view-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.2"/></svg>Open map</a></div><div class="places-grid" id="placesGrid"></div>
         <div class="places-pagination"><button type="button" id="seeMorePlacesBtn">See More Places</button><p id="placesPaginationInfo" aria-live="polite"></p></div>
-        <div class="ad-slot" aria-label="Advertisement space">Advertisement space · AdSense placement</div>
       </div>
     </section>
 
@@ -1223,7 +1224,7 @@
     <section class="section extra-tools" id="activities"><div class="container"><div class="section-head"><div><div class="section-kicker">12 / Do more</div><h2>Adventure & activity finder.</h2></div><p class="section-desc">Explore activity options near a district. Confirm permits, operators, safety conditions and availability directly.</p></div><div class="tool-card"><label>District<select id="activityDistrict"></select></label><div class="tool-options" id="activityTags"></div><a class="tool-btn" id="activitySearch" target="_blank" rel="noopener" href="https://www.google.com/maps">Explore activities ↗</a></div></div></section>
     <section class="section extra-tools" id="eventsCalendar"><div class="container"><div class="section-head"><div><div class="section-kicker">13 / What's happening</div><h2>Events & festivals finder.</h2></div><p class="section-desc">Search for current local events and festivals. Dates and schedules must be confirmed with organizers.</p></div><div class="tool-card"><label>District<select id="eventDistrict"></select></label><label>Month<input id="eventMonth" type="month"></label><a class="tool-btn" id="eventSearch" target="_blank" rel="noopener" href="https://www.google.com/search?q=Kerala+events">Find events & festivals ↗</a></div></div></section>
     <section class="section extra-tools" id="photoSpots"><div class="container"><div class="section-head"><div><div class="section-kicker">14 / Capture Kerala</div><h2>Photo spots & viewpoints.</h2></div><p class="section-desc">Browse scenic destinations from the current directory and discover photography viewpoints nearby.</p></div><div class="places-grid" id="photoGrid"></div></div></section>
-    <section class="section extra-tools" id="travelAssistant"><div class="container"><div class="section-head"><div><div class="section-kicker">15 / Your travel companion</div><h2>Smart travel assistant.</h2></div><p class="section-desc">Generate a basic itinerary from this site's directory using your available days and budget. This is a local planning helper, not a connected AI service.</p></div><div class="tool-grid"><article class="tool-card"><label>Number of days<input id="assistantDays" type="number" min="1" max="14" value="2"></label><label>Budget per person (₹)<input id="assistantBudget" type="number" min="0" value="3000"></label><label>Preferred experience<select id="assistantType"><option value="All">Any experience</option><option>Hill Station</option><option>Beach</option><option>Waterfall</option><option>Nature</option><option>Heritage</option></select></label><label>Starting district<select id="assistantDistrict"></select></label><button class="tool-btn" id="generateItinerary">Create my itinerary</button></article><article class="tool-card"><h3>Your suggested itinerary</h3><div id="assistantResult" class="tool-result">Enter your preferences and generate a sample itinerary.</div></article></div></div></section>
+    <section class="section extra-tools" id="travelAssistant"><div class="container"><div class="section-head"><div><div class="section-kicker">15 / Your travel companion</div><h2>Smart travel assistant.</h2></div><p class="section-desc">Build a quick itinerary from this directory using your available days, budget and preferred experience. Always confirm routes, timings and costs before travelling.</p></div><div class="tool-grid"><article class="tool-card"><label>Number of days<input id="assistantDays" type="number" min="1" max="14" value="2"></label><label>Budget per person (₹)<input id="assistantBudget" type="number" min="0" value="3000"></label><label>Preferred experience<select id="assistantType"><option value="All">Any experience</option><option>Hill Station</option><option>Beach</option><option>Waterfall</option><option>Nature</option><option>Heritage</option></select></label><label>Starting district<select id="assistantDistrict"></select></label><button class="tool-btn" id="generateItinerary">Create my itinerary</button></article><article class="tool-card"><h3>Your suggested itinerary</h3><div id="assistantResult" class="tool-result">Choose your preferences to build a quick plan.</div></article></div></div></section>
 
     <section class="section extra-tools" id="storyPromotion">
       <div class="container">
@@ -1253,12 +1254,12 @@
 </main>
 
   <footer><div class="container">
-    <div class="footer-top"><div><a class="brand" href="#"><span class="brand-mark">n.</span><span class="brand-name">naatilevide<span>?</span></span></a><p class="footer-copy">Discover places across Kerala. Destination details in this starter project are sample editorial entries; verify local access, fees and conditions before travelling.</p></div><div class="footer-links"><a href="#explore">Explore places</a><a href="#map">Map</a><a href="#districts">Districts</a><a href="#localFood">Food</a><a href="#eventsCalendar">Events</a><a href="#about">About</a></div></div>
+    <div class="footer-top"><div><a class="brand" href="#"><span class="brand-mark">n.</span><span class="brand-name">naatilevide<span>?</span></span></a><p class="footer-copy">Discover places across Kerala through an independent editorial guide. Verify local access, fees and conditions before travelling.</p></div><div class="footer-links"><a href="#explore">Explore places</a><a href="#map">Map</a><a href="#districts">Districts</a><a href="#localFood">Food</a><a href="#eventsCalendar">Events</a><a href="#about">About</a></div></div>
     <div class="legal-footer-links" aria-label="Legal and contact links">
-      <a href="privacy-policy.html">Privacy Policy</a>
-      <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
-      <a href="copyright-disclaimer.html">Copyright &amp; Disclaimer</a>
-      <a href="contact.html">Contact Us</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms &amp; Conditions</a>
+      <a href="/copyright">Copyright &amp; Disclaimer</a>
+      <a href="/contact">Contact Us</a>
     </div>
     <div class="footer-bottom"><span>© <span id="year"></span> Naatilevide. All rights reserved.</span><span>Made with a little Kerala love ♡</span></div>
   </div>
@@ -1272,7 +1273,7 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
-    // Curated starter destinations. Add more entries here when you verify their details.
+    // Curated destination entries. Verify each detail before publishing changes.
     // This is a controlled directory: visitors cannot submit or publish places.
     const places = [
       {
@@ -2592,7 +2593,9 @@
     let visiblePlacesCount=INITIAL_VISIBLE_PLACES;
     let userCoordinates=null;
     let nearbyMode=false;
-    const saved=new Set(JSON.parse(localStorage.getItem("naatilevide-saved")||"[]"));
+    let savedValues=[];
+    try { savedValues=JSON.parse(localStorage.getItem("naatilevide-saved")||"[]"); } catch { savedValues=[]; }
+    const saved=new Set(Array.isArray(savedValues)?savedValues.filter(Number.isInteger):[]);
 
     function distanceKm(lat1,lon1,lat2,lon2){
       const toRad=value=>value*Math.PI/180;
@@ -2603,6 +2606,7 @@
     }
 
     function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+    function safeImageURL(value){try{const url=new URL(String(value),location.href);return url.protocol==="https:"?url.href:"";}catch{return "";}}
     function renderPlaces(){
       let filtered=places.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(activeDistrict==="All"||p.district===activeDistrict)&&(`${p.name} ${p.district} ${p.category} ${p.tag}`).toLowerCase().includes(searchTerm.toLowerCase()));
       if(userCoordinates){
@@ -2940,7 +2944,10 @@
     const installPrompt = document.getElementById('installPrompt');
     const installButton = document.getElementById('installAppButton');
     const dismissButton = document.getElementById('dismissInstallButton');
+    const installTitle = document.getElementById('installPromptTitle');
+    const installText = document.getElementById('installPromptText');
     let deferredPrompt = null;
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     const isMobile = window.matchMedia('(max-width: 767px)').matches && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
     const dismissedUntil = Number(localStorage.getItem('naatilevideInstallDismissedUntil') || 0);
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -2950,6 +2957,21 @@
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
     if (!isMobile || isStandalone || dismissedUntil > Date.now()) return;
+
+    if (isIOS) {
+      installTitle.textContent = 'Add Naatilevide to your Home Screen';
+      installText.textContent = 'Tap Share, then choose “Add to Home Screen”.';
+      installButton.textContent = 'How to install';
+      window.setTimeout(() => installPrompt?.classList.add('is-visible'), 1400);
+      installButton?.addEventListener('click', () => {
+        window.alert('To install Naatilevide:\n\n1. Tap the Share button in Safari.\n2. Choose “Add to Home Screen”.\n3. Tap Add.');
+      });
+      dismissButton?.addEventListener('click', () => {
+        localStorage.setItem('naatilevideInstallDismissedUntil', String(Date.now() + 7 * 24 * 60 * 60 * 1000));
+        hidePrompt();
+      });
+      return;
+    }
 
     window.addEventListener('beforeinstallprompt', (event) => {
       event.preventDefault();
