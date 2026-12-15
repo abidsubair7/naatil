@@ -862,7 +862,7 @@
 </style>
 <style id="mobile-ui-fixes">
   @media(max-width:650px){
-    html,body{overflow-x:hidden}.topbar .container{padding:8px 0}.container{width:calc(100% - 30px)}
+    html,body{overflow-x:hidden}.topbar .container{padding:8px 0}.topbar .container span:first-child{display:none}.topbar .container span:last-child{display:block;width:100%;text-align:center;white-space:nowrap;font-size:10px}.container{width:calc(100% - 30px)}
     header{z-index:1000}.nav{height:66px;gap:10px}.brand{min-width:0}.brand-name{white-space:nowrap}.navlinks{top:66px;max-height:calc(100svh - 66px);overflow-y:auto;z-index:1001}.navlinks a{font-size:13px}
     .hero.hero-fullscreen{min-height:auto;padding:54px 0 48px}.hero-fullscreen .hero-grid{width:calc(100% - 30px)}.hero-fullscreen .hero-content{max-width:none}.hero-fullscreen h1{font-size:clamp(42px,12vw,64px);line-height:1.02}.hero-fullscreen .hero-copy{max-width:none;font-size:13px;line-height:1.7}.hero-meta{gap:10px;line-height:1.5}
     .search-panel{width:100%;max-width:none;display:grid;grid-template-columns:auto 1fr;gap:5px;border-radius:16px;padding:7px}.search-icon{padding-left:8px}.search-panel input{width:100%;padding:11px 2px;font-size:12px}.search-panel .nearby-btn{grid-column:1/2;width:100%;padding:10px 8px}.search-panel .btn{grid-column:2/3;width:100%;padding:11px 10px}.nearby-status{margin-left:4px}
@@ -2708,7 +2708,15 @@
     document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("navLinks").classList.toggle("open"));
     document.querySelectorAll(".navlinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navLinks").classList.remove("open")));
     document.getElementById("year").textContent=new Date().getFullYear();
-    document.getElementById("todayLabel").textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"short"}).toUpperCase();
+    const todayLabel=document.getElementById("todayLabel");
+    const updateTodayLabel=()=>{
+      const now=new Date();
+      const date=now.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"short"}).toUpperCase();
+      const time=now.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true});
+      todayLabel.textContent=`${date} - ${time}`;
+    };
+    updateTodayLabel();
+    setInterval(updateTodayLabel,1000);
 
     // Leaflet map using Esri World Street Map tiles (no CARTO API key).
     // The previous CARTO tile endpoint displayed an API KEY REQUIRED watermark.
@@ -2821,13 +2829,13 @@
 
   <script>
     // Hide the branded splash after the page DOM is ready; keep it visible briefly
-    // so the logo and loading animation remain visible for about five seconds.
+    // so the logo and loading animation remain visible for about 1.5 seconds.
     (() => {
       const startedAt = Date.now();
       const hideSplash = () => {
         const splash = document.getElementById("sitePreloader");
         if (!splash) return;
-        const remaining = Math.max(0, 4000 - (Date.now() - startedAt));
+        const remaining = Math.max(0, 1500 - (Date.now() - startedAt));
         setTimeout(() => {
           splash.classList.add("is-hidden");
           setTimeout(() => splash.remove(), 650);
