@@ -2,7 +2,7 @@
   "name": "Naatilevide? – Kerala Travel Guide",
   "short_name": "Naatilevide",
   "description": "Discover beautiful places, hidden destinations and travel ideas across Kerala.",
-  "start_url": "./index.html",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#f4f5ef",
   "theme_color": "#1d493b",

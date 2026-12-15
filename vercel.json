@@ -1,5 +1,6 @@
 {
   "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/privacy-policy.html", "destination": "/privacy-policy", "permanent": true },
     { "source": "/terms-and-conditions.html", "destination": "/terms", "permanent": true },
     { "source": "/copyright-disclaimer.html", "destination": "/copyright", "permanent": true },
