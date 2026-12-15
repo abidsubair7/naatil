@@ -14,6 +14,10 @@
 </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f4f5ef">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.json">
   <meta name="description" content="Discover Kerala with Naatilevide. Explore beautiful tourist destinations, hidden places, waterfalls, hill stations and travel guides across Kerala.">
   <title>Naatilevide? – Explore Kerala Tourism, Hidden Places & Travel Destinations</title>
 
@@ -266,6 +270,35 @@
 .osm-place-result strong{display:block;color:var(--ink)}.osm-place-result p{font-size:12px;color:var(--muted);margin:5px 0}.osm-place-result a{display:inline-block;margin-top:7px;color:var(--green);font-weight:700;font-size:13px}.osm-credit{font-size:11px;color:var(--muted);margin-top:15px}
 @media(max-width:650px){.osm-search-form{flex-direction:column;align-items:stretch}.osm-search-results{grid-template-columns:1fr}}
 
+  /* Support popup colour theme */
+  .support-popup-card{border:1px solid rgba(255,255,255,.25);background:linear-gradient(135deg,#123d32 0%,#1d493b 58%,#2f6a52 100%);color:#f4f5ef;box-shadow:0 24px 80px rgba(4,25,18,.55)}
+  .support-popup-card:before{background:rgba(229,123,76,.32)}
+  .support-popup-card:after{border-color:rgba(244,245,239,.12)}
+  .support-popup-close{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.12);color:#e5eee6}
+  .support-popup-close:hover{background:#e57b4c;color:#fff}
+  .support-popup-icon{background:#f4a261;color:#fff7d6;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+  .support-popup h2{color:#fffdf4}.support-popup h2 span{color:#ffd166}
+  .support-popup p{color:#d5e5d9}.support-popup-badge{background:#fff0c7;color:#a9512f}
+  .support-popup-tags span{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#edf8ed}
+  .support-popup-link{background:#f4a261;color:#fff;box-shadow:0 7px 0 #bd5d35}.support-popup-link:hover{background:#ffb77a;box-shadow:0 9px 0 #bd5d35}
+  .support-popup-note{color:#c7ddd0}
+  @media(max-width:520px){.support-popup{align-items:flex-end;padding:12px}.support-popup-card{width:100%;max-height:calc(100svh - 24px);overflow-y:auto;padding:23px 20px 21px;border-radius:24px}.support-popup-icon{width:43px;height:43px;margin-bottom:13px}.support-popup-icon svg{width:24px;height:24px}.support-popup h2{margin-right:35px;font-size:28px}.support-popup p{font-size:12px;line-height:1.65;margin-bottom:14px}.support-popup-tags{gap:6px;margin-bottom:18px}.support-popup-tags span{padding:6px 8px;font-size:9px}.support-popup-actions{align-items:stretch;flex-direction:column;gap:9px}.support-popup-link{justify-content:center;width:100%;padding:12px 16px;font-size:11px}.support-popup-note{text-align:center;font-size:9px}.support-popup-close{right:12px;top:11px;width:29px;height:29px;font-size:20px}}
+  @media(max-width:360px){.support-popup-card{padding:20px 16px 18px}.support-popup h2{font-size:25px}.support-popup-badge{font-size:8px}.support-popup-tags span{font-size:8px;padding:5px 7px}}
+  /* Product UI refinements */
+  body{background:#f7f8f5;color:#17241e;font-size:14px}
+  .container{width:min(1240px,calc(100% - 48px))}
+  header{background:#fff;border-bottom:1px solid #e3ebe3;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .nav{height:72px}.brand-mark{width:38px;height:38px;border-radius:11px}.brand-name{font-size:20px}
+  .navlinks{gap:24px}.navlinks a{font-size:13px;color:#4c5e53}.nav-cta,.btn{border-radius:12px;padding:12px 17px;font-size:12px;box-shadow:0 5px 12px rgba(29,73,59,.12)}
+  .hero.hero-fullscreen{min-height:min(760px,calc(100svh - 106px));padding:84px 0 78px}.hero-fullscreen .hero-grid{width:min(1240px,calc(100% - 48px))}.hero-fullscreen .hero-content{max-width:690px}.hero-fullscreen h1{font-size:clamp(48px,6.2vw,78px);line-height:1.02;letter-spacing:-.065em}.hero-fullscreen .hero-copy{font-size:15px;line-height:1.75}.hero-video-overlay{background:linear-gradient(90deg,rgba(5,25,20,.87) 0%,rgba(5,25,20,.64) 56%,rgba(5,25,20,.2) 100%),linear-gradient(0deg,rgba(5,25,20,.35),rgba(5,25,20,.08))}
+  .search-panel{max-width:650px;border-radius:16px;padding:6px;background:#fff;box-shadow:0 12px 30px rgba(10,35,24,.18)}.search-panel input{font-size:13px}.search-panel .btn{border-radius:10px}.nearby-btn{border-radius:10px}
+  .hero-meta{font-size:11px;letter-spacing:.03em}.section{padding:72px 0}.section-head{margin-bottom:30px}.section-kicker{font-size:11px}.section-desc{font-size:13px}
+  h2{font-size:clamp(30px,3.5vw,44px);letter-spacing:-.055em}
+  .filters{gap:9px}.filter-btn,.district-select{border-radius:10px;padding:10px 13px}.places-grid{gap:22px}.place-card{border-radius:16px;box-shadow:0 5px 20px rgba(28,55,43,.045)}.place-card:hover{transform:translateY(-4px);box-shadow:0 15px 35px rgba(28,55,43,.12)}.place-image{height:228px}.place-info{padding:19px 20px 20px}.place-info h3{font-size:20px}.details-btn{border-radius:9px;padding:9px 13px}
+  .map-section{background:#edf3ed}.map-layout{gap:44px}#keralaMap{border:4px solid #fff;border-radius:18px}.district-grid{gap:12px}.district-card{border-radius:12px;padding:16px;box-shadow:0 3px 12px rgba(28,55,43,.04)}
+  .about-band{border-radius:18px;padding:42px 44px}.extra-tools .tool-card,.tool-card{border-radius:16px;box-shadow:0 7px 22px rgba(28,55,43,.06)}.tool-btn{border-radius:10px}.tool-nav a,.tool-nav button{border-radius:10px}
+  footer{padding-top:48px}.footer-links{gap:18px}.footer-links a{font-size:12px}
+  @media(max-width:650px){.container,.hero-fullscreen .hero-grid{width:calc(100% - 30px)}.nav{height:66px}.hero.hero-fullscreen{min-height:calc(100svh - 100px);padding:58px 0 60px}.hero-fullscreen h1{font-size:clamp(43px,11.5vw,66px)}.hero-fullscreen .hero-copy{font-size:13px}.search-panel{border-radius:14px}.section{padding:52px 0}.section-head{margin-bottom:22px}.place-image{height:220px}.about-band{padding:28px 24px;border-radius:16px}}
 </style>
 
   <!-- GOOGLE ADSENSE SETUP:
@@ -781,7 +814,9 @@
 
   /* Naatilevide additional tools */
   .extra-tools{padding-top:42px}.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.tool-card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}.tool-card h3{margin:0 0 8px;font-size:20px}.tool-card p{color:var(--muted);font-size:13px;line-height:1.7}.tool-card label{display:block;font-size:12px;font-weight:700;margin:12px 0;color:var(--ink)}.tool-card input,.tool-card textarea{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}.tool-options{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.tool-options label{display:flex;align-items:center;gap:7px;border:1px solid var(--line);padding:9px 11px;border-radius:10px;margin:0}.tool-options input{width:auto;margin:0}.tool-result{background:var(--paper);border-radius:12px;padding:14px;margin:12px 0;color:var(--ink);font-size:13px;line-height:1.8}.tool-btn{border:0;border-radius:99px;background:var(--green);color:white;padding:12px 17px;font-weight:800;cursor:pointer;margin-top:8px}.tool-result button{margin:4px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--white);cursor:pointer}.tool-nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tool-nav a,.tool-nav button{padding:9px 13px;border-radius:99px;border:1px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer}.theme-toggle{position:fixed;right:16px;bottom:18px;z-index:900;border:0;border-radius:99px;padding:12px 15px;background:var(--green);color:#fff;box-shadow:0 5px 20px #0002;cursor:pointer}.dark-mode{--paper:#111b17;--white:#1c2a23;--ink:#edf4ee;--muted:#b2c1b6;--line:#34473b;--mint:#24392d;--shadow:0 18px 50px rgba(0,0,0,.22)}.dark-mode .map-section{background:#1c2a23}.dark-mode .district-card{background:#1c2a23;color:#edf4ee;border-color:#34473b}.dark-mode .tool-result{background:#142019}.dark-mode .tool-card input,.dark-mode .tool-card textarea{background:#142019;color:#edf4ee}.places-grid.list-view{grid-template-columns:1fr}.places-grid.list-view .place-card{display:grid;grid-template-columns:minmax(130px,260px) 1fr}.places-grid.list-view .place-image{height:100%;min-height:170px}.place-share{border:0;background:var(--green);color:white;border-radius:99px;padding:8px 12px;cursor:pointer;margin-left:6px}
-  @media(max-width:700px){.tool-grid{grid-template-columns:1fr}.tool-card{padding:18px}.theme-toggle{right:10px;bottom:10px}}
+  .coffee-support{position:fixed;right:16px;bottom:18px;z-index:900;display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:11px 15px;background:#ffdd00;color:#111;font-size:12px;font-weight:800;box-shadow:0 5px 20px #0002;transition:.22s}.coffee-support:hover{transform:translateY(-2px);background:#ffc800}.coffee-support svg{width:18px;height:18px;fill:currentColor}
+  @media(max-width:700px){.tool-grid{grid-template-columns:1fr}.tool-card{padding:18px}.coffee-support{right:10px;bottom:10px;padding:11px 13px}}
+  .support-popup{position:fixed;inset:0;z-index:2500;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,29,21,.48);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}.support-popup.show{opacity:1;visibility:visible}.support-popup-card{position:relative;width:min(500px,100%);padding:30px 34px 28px;overflow:hidden;border:1px solid rgba(255,255,255,.7);border-radius:28px;background:linear-gradient(145deg,#f8fbf4 0%,#edf5eb 58%,#dcebdd 100%);color:var(--ink);box-shadow:0 24px 70px rgba(7,35,24,.35);font-family:var(--font);transform:translateY(28px) scale(.92);opacity:0}.support-popup.show .support-popup-card{animation:supportCardIn .65s cubic-bezier(.2,.85,.25,1) forwards}.support-popup-card:before{content:"";position:absolute;inset:auto -55px -85px auto;width:230px;height:230px;border-radius:50%;background:rgba(229,123,76,.18);animation:supportGlow 5s ease-in-out infinite}.support-popup-card:after{content:"";position:absolute;right:25px;top:-70px;width:150px;height:150px;border-radius:50%;border:22px solid rgba(47,106,82,.09);animation:supportOrbit 8s linear infinite}.support-popup-close{position:absolute;right:15px;top:14px;z-index:2;width:32px;height:32px;border:1px solid rgba(29,73,59,.12);border-radius:50%;background:rgba(255,255,255,.65);color:#64736b;font-size:22px;line-height:1;cursor:pointer;transition:.2s}.support-popup-close:hover{background:var(--green);color:#fff;transform:rotate(90deg)}.support-popup-icon{position:relative;z-index:1;display:grid;place-items:center;width:48px;height:48px;margin-bottom:17px;border-radius:15px;background:var(--green);color:#f8d26a;box-shadow:0 8px 18px rgba(29,73,59,.2)}.support-popup.show .support-popup-icon{animation:chaiBounce .8s .28s both}.support-popup-icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.support-popup h2{position:relative;z-index:1;margin:0 38px 9px 0;font-size:clamp(27px,5vw,36px);line-height:1.05;letter-spacing:-.07em;color:var(--green)}.support-popup h2 span{color:var(--orange)}.support-popup p{position:relative;z-index:1;max-width:410px;margin:0 0 17px;color:#617067;font-size:13px;line-height:1.75}.support-popup-badge{position:relative;z-index:1;display:inline-flex;margin-bottom:10px;padding:6px 10px;border-radius:999px;background:#fff1dc;color:#c96538;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.support-popup.show .support-popup-badge{animation:fadeUp .5s .45s both}.support-popup-tags{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:7px;margin-bottom:21px}.support-popup-tags span{padding:7px 10px;border:1px solid #d3e1d3;border-radius:999px;background:rgba(255,255,255,.55);color:var(--green2);font-size:10px;font-weight:800}.support-popup.show .support-popup-tags span{animation:fadeUp .45s both}.support-popup.show .support-popup-tags span:nth-child(2){animation-delay:.08s}.support-popup.show .support-popup-tags span:nth-child(3){animation-delay:.16s}.support-popup-actions{position:relative;z-index:1;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.support-popup-link{display:inline-flex;align-items:center;gap:7px;padding:13px 18px;border-radius:999px;background:var(--orange);color:#fff;font-size:11px;font-weight:800;box-shadow:0 7px 0 #c85f36;transition:.2s}.support-popup.show .support-popup-link{animation:fadeUp .5s .55s both,ctaPulse 2.4s 1.4s ease-in-out infinite}.support-popup-link:hover{transform:translateY(-2px);background:#d9683d;box-shadow:0 9px 0 #b9512f}.support-popup-note{color:#718078;font-size:10px;font-weight:700}.support-popup.show .support-popup-note{animation:fadeUp .5s .68s both}@keyframes supportCardIn{from{opacity:0;transform:translateY(28px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes chaiBounce{0%{opacity:0;transform:scale(.5) rotate(-12deg)}65%{opacity:1;transform:scale(1.14) rotate(5deg)}100%{transform:scale(1) rotate(0)}}@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes supportGlow{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.12);opacity:1}}@keyframes supportOrbit{to{transform:rotate(360deg)}}@keyframes ctaPulse{0%,100%{box-shadow:0 7px 0 #c85f36}50%{box-shadow:0 7px 0 #c85f36,0 0 0 7px rgba(229,123,76,.14)}}@media(max-width:650px){.support-popup-card{padding:25px 22px 23px}.support-popup h2{font-size:29px}.support-popup p{font-size:12px}.support-popup-tags{margin-bottom:18px}.support-popup-actions{gap:12px}}@media(prefers-reduced-motion:reduce){.support-popup-card,.support-popup-card:before,.support-popup-card:after,.support-popup.show .support-popup-icon,.support-popup.show .support-popup-badge,.support-popup.show .support-popup-tags span,.support-popup.show .support-popup-link,.support-popup.show .support-popup-note{animation:none!important;transform:none!important;opacity:1!important}}
 </style>
 
 
@@ -804,6 +839,245 @@
   @media(prefers-reduced-motion:reduce){#seeMorePlacesBtn,#seeMorePlacesBtn::after{transition:none}}
   @media(max-width:600px){.places-pagination{margin-top:28px}#seeMorePlacesBtn{min-height:49px;padding:0 23px;font-size:12px}}
 </style>
+<style id="place-card-design">
+  .places-grid .place-card{position:relative;border:1px solid rgba(29,73,59,.1);border-radius:22px;background:#fff;box-shadow:0 8px 24px rgba(28,55,43,.06);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+  .places-grid .place-card:hover{transform:translateY(-8px);border-color:rgba(229,123,76,.32);box-shadow:0 22px 44px rgba(28,55,43,.15)}
+  .places-grid .place-image{height:236px;background:#dce8de}
+  .places-grid .place-image:after{content:'';position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent,rgba(7,31,22,.42));pointer-events:none;z-index:1}
+  .places-grid .place-image img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}.places-grid .place-card:hover .place-image img{transform:scale(1.08)}
+  .places-grid .place-badge{z-index:2;left:14px;top:14px;border:1px solid rgba(255,255,255,.65);background:rgba(255,255,255,.9);color:var(--green);box-shadow:0 4px 12px rgba(7,31,22,.1);backdrop-filter:blur(8px)}
+  .places-grid .save-btn{z-index:2;right:14px;top:14px;border:1px solid rgba(255,255,255,.65);background:rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(7,31,22,.1);transition:transform .2s,background .2s,color .2s}.places-grid .save-btn:hover{background:var(--orange);color:#fff;transform:scale(1.1)}
+  .places-grid .place-info{padding:20px 20px 19px}.places-grid .place-location{display:flex;align-items:center;gap:6px;color:var(--orange);font-size:10px}.places-grid .place-location:before{display:none}
+  .places-grid .place-info h3{margin:8px 0 7px;font-size:21px;line-height:1.18;letter-spacing:-.045em}.places-grid .place-info p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:12px;line-height:1.7;color:#68776e;min-height:0}
+  .places-grid .place-bottom{border-top:1px solid #edf1ec;margin-top:16px;padding-top:14px;gap:8px}.places-grid .place-bottom>span:first-child{font-size:10px;color:#77857c}.places-grid .place-bottom>span:last-child{display:flex;align-items:center;gap:6px}.places-grid .details-btn{background:var(--green);color:#fff;border-radius:9px;padding:9px 12px;transition:background .2s,transform .2s}.places-grid .details-btn:hover{background:var(--orange);transform:translateY(-2px)}.places-grid .place-share{background:#eef5ee;color:var(--green);border:1px solid #dbe8dc;border-radius:9px;margin-left:0;transition:background .2s,color .2s}.places-grid .place-share:hover{background:var(--green);color:#fff}
+  @media(max-width:650px){.places-grid .place-image{height:220px}.places-grid .place-info{padding:16px 15px 16px}.places-grid .place-info h3{font-size:18px}.places-grid .place-info p{font-size:11px}.places-grid .place-bottom{margin-top:12px;padding-top:12px}}
+  @media(max-width:370px){.places-grid .place-image{height:190px}.places-grid .place-info h3{font-size:17px}.places-grid .place-bottom>span:last-child{width:100%}.places-grid .details-btn{flex:1}}
+</style>
+<style id="app-icon-style">
+  .navlinks a{display:inline-flex;align-items:center;gap:6px}.navlinks a:before{display:none}.nav-icon{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.8}.navlinks a:first-child .nav-icon{color:var(--orange);opacity:1}.navlinks a:hover .nav-icon{opacity:1}.nav-cta svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.menu-btn{display:none;place-items:center}.menu-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .card-icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.location-icon{width:13px;height:13px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.feature-icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.feature-arrow{width:15px;height:15px;margin-left:5px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.district-card strong{display:inline-flex;align-items:center;gap:8px}.district-icon{width:15px;height:15px;fill:none;stroke:var(--green2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.district-arrow{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}.district-card:hover .district-icon{stroke:#fff}.district-card:hover .district-arrow{transform:translate(2px,-2px)}.save-btn{display:grid;place-items:center}.save-btn.saved .card-icon{fill:currentColor}.details-btn,.place-share{display:inline-flex;align-items:center;justify-content:center;gap:5px}.details-btn .card-icon,.place-share .card-icon{width:13px;height:13px;stroke-width:2}.place-bottom>span:first-child{display:inline-flex;align-items:center;gap:5px}
+</style>
+<style id="mobile-ui-fixes">
+  @media(max-width:650px){
+    html,body{overflow-x:hidden}.topbar .container{padding:8px 0}.container{width:calc(100% - 30px)}
+    header{z-index:1000}.nav{height:66px;gap:10px}.brand{min-width:0}.brand-name{white-space:nowrap}.navlinks{top:66px;max-height:calc(100svh - 66px);overflow-y:auto;z-index:1001}.navlinks a{font-size:13px}
+    .hero.hero-fullscreen{min-height:auto;padding:54px 0 48px}.hero-fullscreen .hero-grid{width:calc(100% - 30px)}.hero-fullscreen .hero-content{max-width:none}.hero-fullscreen h1{font-size:clamp(42px,12vw,64px);line-height:1.02}.hero-fullscreen .hero-copy{max-width:none;font-size:13px;line-height:1.7}.hero-meta{gap:10px;line-height:1.5}
+    .search-panel{width:100%;max-width:none;display:grid;grid-template-columns:auto 1fr;gap:5px;border-radius:16px;padding:7px}.search-icon{padding-left:8px}.search-panel input{width:100%;padding:11px 2px;font-size:12px}.search-panel .nearby-btn{grid-column:1/2;width:100%;padding:10px 8px}.search-panel .btn{grid-column:2/3;width:100%;padding:11px 10px}.nearby-status{margin-left:4px}
+    .section{padding:46px 0}.section-head{display:block;margin-bottom:21px}.section-desc{max-width:none;margin-top:12px;font-size:12px}.filters{gap:7px}.filter-btn{padding:9px 11px;font-size:10px}.district-select{width:100%;min-height:43px;margin-top:2px}
+    .tool-nav{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tool-nav a,.tool-nav button{width:100%;text-align:center}.places-grid{grid-template-columns:1fr!important;gap:15px}.place-card{width:100%}.place-image{height:220px!important}.place-info{padding:17px 16px!important}.place-info h3{font-size:19px!important}.place-info p{font-size:12px!important;min-height:0!important}.place-bottom{flex-direction:row!important;align-items:center!important;flex-wrap:wrap}.place-bottom>span:last-child{display:flex;gap:5px;max-width:100%}.details-btn,.place-share{padding:9px 10px;font-size:10px}
+    .map-layout{grid-template-columns:1fr;gap:25px}.map-copy{padding:0}.map-points{margin:18px 0;gap:10px}.map-point{font-size:11px}#keralaMap{height:310px;min-height:0}.district-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.district-card{min-height:54px;padding:12px;font-size:11px}
+    .about-band{padding:27px 22px;display:block}.about-band h2{font-size:30px}.about-band .btn{display:inline-flex;margin-top:20px}.footer-top,.footer-bottom{display:flex;flex-direction:column;gap:20px}.footer-links{gap:12px 17px}.footer-copy{max-width:none}.legal-footer-links{gap:9px 15px}
+    .tool-grid{grid-template-columns:1fr!important;gap:15px}.tool-card{padding:18px!important}.tool-card h3{font-size:18px}.osm-search-form{flex-direction:column;align-items:stretch}.osm-search-form input,.osm-search-form .tool-btn{width:100%}.nearby-actions{align-items:stretch;flex-direction:column}.nearby-actions select{width:100%;max-width:none}.nearby-category-links{display:grid;grid-template-columns:1fr 1fr}.nearby-category-links .tool-btn{margin:0;text-align:center;padding:10px 6px;font-size:10px}.modal{padding:12px}.modal-card{max-height:calc(100svh - 24px);border-radius:18px}.modal-card img{height:190px}.modal-body{padding:18px}.modal-body h3{font-size:24px}.modal-body p{font-size:12px}
+    .coffee-support{right:10px;bottom:10px}.support-popup{padding:12px}.support-popup-card{max-height:calc(100svh - 24px);overflow-y:auto}
+  }
+  @media(max-width:380px){.brand-mark{width:34px;height:34px;font-size:19px}.brand-name{font-size:17px}.hero-fullscreen h1{font-size:clamp(38px,12vw,55px)}.hero-meta{font-size:9px}.place-image{height:195px!important}.district-card{font-size:10px}.nearby-category-links{grid-template-columns:1fr}.support-popup-card{padding:20px 16px 18px}}
+</style>
+<style id="readable-type">
+  body{font-size:15px;line-height:1.6}
+  .topbar{font-size:12px}.navlinks a{font-size:13px}.nav-cta,.btn{font-size:13px}
+  .hero-fullscreen h1{line-height:1.04}.hero-fullscreen .hero-copy{font-size:16px;line-height:1.75}.hero-meta{font-size:11px}
+  .search-panel input{font-size:14px}.nearby-btn{font-size:12px}.search-panel .btn{font-size:12px}
+  .section-kicker{font-size:11px}.section-desc{font-size:14px;line-height:1.75}h2{line-height:1.12}
+  .filter-btn,.district-select{font-size:12px}.place-location{font-size:11px!important}.place-info h3{font-size:21px!important;line-height:1.25!important}.place-info p{font-size:13px!important;line-height:1.7!important}.place-bottom span{font-size:11px}.details-btn,.place-share{font-size:11px}
+  .map-copy p{font-size:14px;line-height:1.8}.map-point{font-size:12px}.map-note{font-size:11px}.district-card strong{font-size:13px}
+  .tool-card h3{font-size:21px}.tool-card p,.tool-card label{font-size:14px;line-height:1.7}.tool-card small{font-size:12px}.tool-btn{font-size:13px}.tool-result{font-size:14px;line-height:1.75}.footer-copy,.footer-links a{font-size:12px}.footer-bottom{font-size:11px}
+  .saved-tool-grid{align-items:stretch}.saved-tool-card{overflow:hidden}.saved-tool-card h3{display:flex;align-items:center;gap:10px;margin-bottom:18px}.tool-heading-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#e8f3e9;color:var(--green2)}.tool-heading-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.saved-tool-card:first-child .tool-heading-icon{background:#fff0e6;color:var(--orange)}.saved-tool-card .tool-result{display:flex;flex-wrap:wrap;align-content:flex-start;gap:9px;min-height:96px;margin:0;padding:17px;background:#f7f8f3;border:1px solid #edf0e9;border-radius:15px}.saved-tool-card .tool-result>button{display:flex;align-items:center;gap:9px;margin:0;padding:10px 12px;border:1px solid #dce7dc;border-radius:11px;background:#fff;color:var(--ink);font:600 12px/1.35 'DM Sans',sans-serif;text-align:left;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}.saved-tool-card .tool-result>button:hover{transform:translateY(-2px);border-color:var(--green2);box-shadow:0 6px 14px rgba(29,73,59,.1)}.local-place-icon{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:var(--green2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.saved-tool-card .tool-result>button span{display:flex;flex-direction:column;gap:2px}.saved-tool-card .tool-result>button small{font-size:10px;color:var(--muted);font-weight:500}
+  .nav-add-link{display:none!important}.filter-btn,.tool-nav a,.tool-nav button{display:inline-flex;align-items:center;justify-content:center;gap:7px}.filter-icon,.view-icon{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.filter-btn.active .filter-icon{color:#f4c77b}.tool-nav a,.tool-nav button{font-size:12px}.district-filter-wrap{position:relative;display:flex;align-items:center;min-width:224px;border:1px solid #d8e3d9;border-radius:12px;background:#fff;box-shadow:0 4px 14px rgba(28,55,43,.04);transition:border-color .2s,box-shadow .2s}.district-filter-wrap:focus-within{border-color:var(--green2);box-shadow:0 0 0 3px rgba(47,106,82,.1)}.district-filter-icon{width:16px;height:16px;margin-left:13px;flex:0 0 auto;fill:none;stroke:var(--green2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.district-filter-wrap .district-select{min-width:0;width:100%;border:0;background:transparent;box-shadow:none;padding:11px 35px 11px 9px;appearance:none;-webkit-appearance:none}.district-filter-wrap .district-select:focus{outline:0}.district-chevron{position:absolute;right:12px;width:16px;height:16px;pointer-events:none;fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.contribute-section{background:linear-gradient(180deg,#f4f7f1 0%,#edf3ec 100%)}.contribute-grid{align-items:stretch}.contribute-card{padding:28px!important;border:1px solid #dfe9df}.contribute-card-head{display:flex;align-items:center;gap:13px;margin-bottom:22px}.contribute-card-head h3{margin:0 0 3px!important;font-size:22px!important}.contribute-card-head p{margin:0!important;color:var(--muted);font-size:12px!important;line-height:1.5!important}.form-icon{display:grid;place-items:center;width:46px;height:46px;flex:0 0 auto;border-radius:14px;background:#e5f1e7;color:var(--green2)}.form-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.report-icon{background:#fff0e6;color:var(--orange)}.contribute-card label{margin:15px 0!important;font-weight:700!important}.contribute-card input,.contribute-card textarea{background:#f7f8f3!important;border:1px solid #dce6dc!important;border-radius:12px!important;padding:14px!important;transition:border-color .2s,box-shadow .2s}.contribute-card input:focus,.contribute-card textarea:focus{border-color:var(--green2)!important;box-shadow:0 0 0 3px rgba(47,106,82,.1);outline:none}.contribute-card .tool-btn{display:inline-flex;align-items:center;gap:8px;margin-top:8px}.form-button-icon{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .nav{background:#fff;border-color:#e3ebe3;box-shadow:0 10px 30px rgba(22,59,43,.08)}.navlinks{background:#fff;border-color:#e3ebe3;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .places-grid .place-info,.places-grid .place-info h3,.places-grid .place-info p,.places-grid .place-location,.places-grid .place-bottom{font-family:'DM Sans',var(--font),sans-serif}.places-grid .place-location{font-weight:700;letter-spacing:.035em}.places-grid .place-info h3{font-weight:800}.places-grid .place-info p{font-weight:400;color:#617067}.places-grid .place-bottom>span:first-child{font-size:12px;font-weight:800;color:var(--green2);letter-spacing:.01em}.places-grid .place-bottom>span:first-child .location-icon{width:15px;height:15px;stroke-width:2.1}.places-grid .details-btn,.places-grid .place-share{font-weight:700}
+  @media(max-width:650px){body{font-size:14px}.hero-fullscreen .hero-copy{font-size:14px}.section-desc{font-size:13px}.nav{padding:0 8px;border:0;border-radius:0;box-shadow:none}.menu-btn{display:grid;width:42px;height:42px;border:0;border-radius:8px;background:transparent;box-shadow:none}.nav-add-link{display:inline-flex!important;align-items:center!important;background:#e9f4eb!important;color:var(--green)!important;font-weight:800!important}.navlinks a.nav-add-link:after{display:none}.navlinks{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:0 10px 20px rgba(22,59,43,.08)}.district-filter-wrap{width:100%;min-width:0}.contribute-card{padding:20px!important}.contribute-card-head h3{font-size:19px!important}.form-icon{width:42px;height:42px}.place-info h3{font-size:19px!important}.place-info p{font-size:12px!important}.places-grid .place-bottom>span:first-child{font-size:11px}.places-grid .place-bottom>span:first-child .location-icon{width:14px;height:14px}.tool-card p,.tool-card label,.tool-result{font-size:13px}.tool-card h3{font-size:19px}}
+</style>
+<style id="discovery-tools-design">
+  .extra-tools .tool-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #dfe8df;
+    box-shadow: 0 18px 40px rgba(19, 55, 45, .06);
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  }
+  .extra-tools .tool-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, #0d493b, #ef7651, #f1c45d);
+    opacity: .75;
+  }
+  .extra-tools .tool-card:hover { transform: translateY(-3px); box-shadow: 0 22px 44px rgba(19, 55, 45, .1); border-color: #c8d9cf; }
+  .tool-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .tool-action-icon, .tool-heading-icon { width: 17px; height: 17px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tool-heading-icon { width: 21px; height: 21px; color: #ef7651; vertical-align: -4px; margin-right: 7px; }
+  .extra-tools .tool-card h3 { display: flex; align-items: center; gap: 2px; }
+  .extra-tools .tool-card label { display: grid; gap: 8px; color: #12332b; font-weight: 700; }
+  .extra-tools .tool-card input, .extra-tools .tool-card select { border: 1px solid #dce5dc; background: #f7f8f3; border-radius: 14px; min-height: 54px; padding: 0 16px; color: #122d26; font: inherit; transition: border-color .2s ease, box-shadow .2s ease, background .2s ease; }
+  .extra-tools .tool-card input:focus, .extra-tools .tool-card select:focus { outline: none; background: #fff; border-color: #0d6b52; box-shadow: 0 0 0 4px rgba(13, 107, 82, .12); }
+  .extra-tools .tool-result { border: 1px solid #e5ebe2; background: linear-gradient(135deg, #f7f8f3, #eef5ef); border-radius: 15px; }
+  .osm-search-form { align-items: stretch; }
+  .osm-search-form input { border: 1px solid #dce5dc; border-radius: 15px; background: #f7f8f3; transition: border-color .2s ease, box-shadow .2s ease; }
+  .osm-search-form input:focus { outline: none; border-color: #0d6b52; box-shadow: 0 0 0 4px rgba(13, 107, 82, .12); }
+  .osm-quick-search button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #dce5dc; background: #fff; transition: .2s ease; }
+  .osm-quick-search button:hover { border-color: #0d6b52; color: #0d6b52; transform: translateY(-2px); }
+  .nearby-category-links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .nearby-category-links .tool-btn { flex: 1 1 180px; }
+  @media (max-width: 650px) {
+    .extra-tools .tool-card { border-radius: 18px; }
+    .nearby-category-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .nearby-category-links .tool-btn { min-height: 48px; padding-inline: 10px; font-size: .82rem; }
+    .tool-action-icon { width: 15px; height: 15px; }
+    .osm-search-form { display: grid; }
+    .osm-search-form .tool-btn { width: 100%; }
+  }
+</style>
+<style id="hero-search-design">
+  .hero-fullscreen .search-panel {
+    width: min(100%, 850px);
+    max-width: none;
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid rgba(255,255,255,.72);
+    border-radius: 27px;
+    background: rgba(255,255,255,.96);
+    box-shadow: 0 20px 55px rgba(0,0,0,.24), 0 0 0 6px rgba(255,255,255,.08);
+    backdrop-filter: blur(16px);
+  }
+  .hero-fullscreen .search-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: #f5f7f1; }
+  .hero-fullscreen .search-icon svg { width: 21px; height: 21px; }
+  .hero-fullscreen .search-panel input { min-width: 0; height: 48px; padding: 0 10px; border: 0; outline: 0; background: transparent; color: #18362c; font-size: 16px; font-weight: 600; }
+  .hero-fullscreen .search-panel input::placeholder { color: #61766f; opacity: 1; }
+  .hero-fullscreen .nearby-btn { min-height: 48px; padding: 0 18px; gap: 9px; border: 1px solid #edf3ec; border-radius: 16px; background: #f1f8f1; color: #123f31; font-size: 14px; font-weight: 800; transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }
+  .hero-fullscreen .nearby-btn svg { width: 19px; height: 19px; }
+  .hero-fullscreen .nearby-btn:hover { transform: translateY(-2px); background: #e3f2e5; box-shadow: 0 8px 18px rgba(13,72,52,.12); }
+  .hero-fullscreen .search-panel > .btn { min-height: 48px; padding: 0 24px; border-radius: 16px; background: #0d493b; color: #fff; font-size: 14px; font-weight: 850; letter-spacing: .01em; box-shadow: 0 8px 18px rgba(13,73,59,.2); transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }
+  .hero-fullscreen .search-panel > .btn:hover { transform: translateY(-2px); background: #12604d; box-shadow: 0 12px 24px rgba(13,73,59,.28); }
+  .hero-fullscreen .nearby-status { margin-top: 12px; color: rgba(255,255,255,.82); font-size: 12px; }
+  @media (max-width: 700px) {
+    .hero-fullscreen .search-panel { grid-template-columns: 38px minmax(0,1fr); gap: 7px; padding: 8px; border-radius: 22px; }
+    .hero-fullscreen .search-icon { width: 38px; height: 42px; }
+    .hero-fullscreen .search-panel input { height: 42px; font-size: 14px; }
+    .hero-fullscreen .nearby-btn, .hero-fullscreen .search-panel > .btn { min-height: 44px; border-radius: 13px; font-size: 13px; }
+    .hero-fullscreen .nearby-btn { grid-column: 1 / 2; padding: 0 10px; }
+    .hero-fullscreen .search-panel > .btn { grid-column: 2 / 3; padding: 0 12px; }
+  }
+</style>
+<style id="nearby-enabled-icon-style">
+  .nearby-status:has(.nearby-enabled-icon) { display: inline-flex; align-items: center; gap: 8px; color: #dff7e7; font-weight: 800; }
+  .nearby-enabled-icon { width: 17px; height: 17px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+<style id="story-promotion-style">
+  .story-promo-card { display:grid; grid-template-columns:minmax(0, .8fr) minmax(280px, 1fr); gap:28px; align-items:center; }
+  .story-promo-copy { padding:8px 8px 8px 4px; }
+  .story-promo-copy h3 { font-size:clamp(24px, 3vw, 36px); margin:0 0 10px; }
+  .story-promo-copy p { color:#567168; line-height:1.7; max-width:500px; }
+  .story-promo-form { display:grid; gap:12px; margin-top:22px; }
+  .story-promo-form label { display:grid; gap:8px; color:#12332b; font-weight:800; }
+  .story-promo-form input { min-height:54px; padding:0 16px; border:1px solid #dce5dc; border-radius:14px; background:#f7f8f3; color:#122d26; font:inherit; }
+  .story-promo-form input:focus { outline:none; border-color:#0d6b52; box-shadow:0 0 0 4px rgba(13,107,82,.12); background:#fff; }
+  .story-promo-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:4px; }
+  .story-promo-actions .tool-btn { min-height:48px; }
+  .story-promo-actions .tool-btn[disabled] { opacity:.5; cursor:not-allowed; }
+  .story-share-btn { background:#d92f70!important; color:#fff!important; }
+  .story-share-btn:hover { background:#b91f59!important; }
+  .story-promo-status { min-height:20px; color:#567168; font-size:13px; }
+  .story-preview-wrap { display:grid; justify-items:center; gap:12px; padding:18px; border:1px solid #e0e9df; border-radius:24px; background:linear-gradient(145deg,#f7faf4,#edf4ec); }
+  .story-preview { display:block; width:min(100%, 270px); height:auto; aspect-ratio:9/16; border-radius:18px; box-shadow:0 18px 32px rgba(15,51,40,.2); background:#0d493b; }
+  .story-preview-note { margin:0; color:#71837c; font-size:12px; text-align:center; }
+  .hero-promo { position:relative; isolation:isolate; display:flex; align-items:center; gap:13px; width:min(100%,470px); margin-top:22px; padding:11px 14px 11px 12px; overflow:hidden; border:1px solid rgba(255,255,255,.28); border-radius:18px; background:linear-gradient(105deg,rgba(6,38,29,.72),rgba(18,75,53,.54)); color:#fff; text-decoration:none; box-shadow:0 14px 36px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.18); backdrop-filter:blur(14px); transition:transform .25s,background .25s,border-color .25s,box-shadow .25s; animation:heroPromoFloat 5s ease-in-out infinite; }
+  .hero-promo::before { content:""; position:absolute; z-index:-1; top:-80%; left:-32%; width:26%; height:260%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent); transform:rotate(18deg); animation:heroPromoShine 4.8s ease-in-out infinite; pointer-events:none; }
+  .hero-promo::after { content:""; position:absolute; z-index:-1; inset:0; border-radius:inherit; background:radial-gradient(circle at 10% 50%,rgba(247,196,93,.13),transparent 28%),radial-gradient(circle at 90% 10%,rgba(111,245,176,.12),transparent 32%); pointer-events:none; }
+  .hero-promo:hover { transform:translateY(-5px) scale(1.015); background:linear-gradient(105deg,rgba(8,53,39,.86),rgba(24,104,72,.72)); border-color:rgba(255,255,255,.52); box-shadow:0 18px 42px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.22); animation-play-state:paused; }
+  .hero-promo-icon { position:relative; display:grid; place-items:center; width:43px; height:43px; flex:0 0 auto; border:1px solid rgba(255,255,255,.4); border-radius:14px; background:linear-gradient(145deg,#ffe08a,#f3b942); color:#173e31; box-shadow:0 7px 18px rgba(0,0,0,.18); }
+  .hero-promo-icon::after { content:""; position:absolute; inset:-5px; border:1px solid rgba(255,215,103,.62); border-radius:17px; animation:heroPromoPulse 2.2s ease-out infinite; }
+  .hero-promo-icon svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+  .hero-promo-copy { display:grid; gap:3px; min-width:0; }
+  .hero-promo-tag { width:max-content; padding:2px 6px; border-radius:5px; background:#ffd76b; color:#174532; font-size:7px; font-weight:900; letter-spacing:.13em; line-height:1.3; }
+  .hero-promo-copy strong { font-size:13px; letter-spacing:.005em; }
+  .hero-promo-copy small { color:rgba(255,255,255,.74); font-size:10px; line-height:1.4; }
+  .hero-promo-arrow { display:grid; place-items:center; width:31px; height:31px; margin-left:auto; border:1px solid rgba(255,215,103,.4); border-radius:10px; color:#ffd66d; font-size:20px; line-height:1; transition:transform .2s,background .2s; }
+  .hero-promo:hover .hero-promo-arrow { transform:translate(3px,-3px); background:rgba(255,215,103,.12); }
+  @keyframes heroPromoFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-3px); } }
+  @keyframes heroPromoShine { 0%,35% { left:-32%; opacity:0; } 48% { opacity:1; } 65%,100% { left:125%; opacity:0; } }
+  @keyframes heroPromoPulse { 0% { transform:scale(.9); opacity:.8; } 70%,100% { transform:scale(1.3); opacity:0; } }
+  @media(prefers-reduced-motion:reduce) { .hero-promo,.hero-promo::before,.hero-promo-icon::after { animation:none; } }
+  .hero-promo { width:min(100%,390px); gap:10px; margin-top:16px; padding:8px 10px 8px 9px; border-radius:15px; }
+  .hero-promo-icon { width:36px; height:36px; border-radius:11px; }
+  .hero-promo-icon::after { inset:-4px; border-radius:14px; }
+  .hero-promo-icon svg { width:19px; height:19px; }
+  .hero-promo-tag { font-size:6px; padding:2px 5px; }
+  .hero-promo-copy { gap:2px; }
+  .hero-promo-copy strong { font-size:11px; }
+  .hero-promo-copy small { font-size:9px; }
+  .hero-promo-arrow { width:27px; height:27px; border-radius:8px; font-size:17px; }
+  @media(max-width:650px) {
+    .hero-fullscreen .search-panel { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:stretch; width:100%; max-width:none; min-height:0; gap:7px; padding:7px; border-radius:18px; }
+    .hero-fullscreen .search-panel .search-icon { position:absolute; left:20px; top:18px; z-index:2; padding:0; }
+    .hero-fullscreen .search-panel .search-icon svg { width:18px; height:18px; }
+    .hero-fullscreen .search-panel input { grid-column:1 / -1; width:100%; min-width:0; min-height:45px; padding:11px 10px 11px 43px; border-radius:12px; background:#f3f7f3; font-size:12px; }
+    .hero-fullscreen .search-panel .nearby-btn,.hero-fullscreen .search-panel .btn { width:100%; min-width:0; min-height:44px; padding:10px 8px; border-radius:12px; font-size:11px; }
+    .hero-fullscreen .search-panel .nearby-btn { gap:5px; }
+    .hero-fullscreen .search-panel .btn { white-space:nowrap; }
+  }
+  @media(max-width:650px) { .hero-promo { width:100%; margin-top:18px; } .hero-promo-copy small { font-size:9px; } }
+  .story-promo-card { position:relative; overflow:hidden; padding:34px; border:1px solid #dce8df; border-radius:28px; background:linear-gradient(135deg,#ffffff 0%,#fbfdf9 58%,#f2f8f2 100%); box-shadow:0 20px 55px rgba(26,73,53,.09); }
+  .story-promo-card::before { content:""; position:absolute; width:250px; height:250px; right:-110px; top:-120px; border-radius:50%; background:radial-gradient(circle,rgba(42,145,103,.16),transparent 68%); pointer-events:none; }
+  .story-promo-copy,.story-preview-wrap { position:relative; z-index:1; }
+  .story-builder-badge { display:inline-flex; align-items:center; gap:8px; margin-bottom:18px; padding:7px 11px 7px 8px; border:1px solid #d9e9de; border-radius:999px; background:#f1faf3; color:#176044; font-size:11px; font-weight:800; letter-spacing:.02em; }
+  .story-builder-badge-icon { display:grid; place-items:center; width:22px; height:22px; border-radius:7px; background:#145844; color:#fff; }
+  .story-builder-badge-icon svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .story-builder-badge-dot { width:5px; height:5px; margin-left:2px; border-radius:50%; background:#47b978; box-shadow:0 0 0 3px rgba(71,185,120,.14); }
+  .story-field-label { display:flex; align-items:center; gap:7px; }
+  .story-field-label svg { width:15px; height:15px; fill:none; stroke:#2d8b68; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .story-promo-form input { min-height:58px; border-radius:13px; transition:border-color .2s,box-shadow .2s,transform .2s; }
+  .story-promo-form input:hover { border-color:#b6d3c1; }
+  .story-promo-form input:focus { transform:translateY(-1px); }
+  .story-promo-actions { margin-top:8px; }
+  .story-promo-actions .tool-btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; border-radius:12px; box-shadow:0 7px 16px rgba(12,73,55,.14); transition:transform .2s,box-shadow .2s,background .2s; }
+  .story-promo-actions .tool-btn:hover:not([disabled]) { transform:translateY(-2px); box-shadow:0 11px 22px rgba(12,73,55,.2); }
+  .story-promo-actions .tool-btn[disabled] { box-shadow:none; }
+  .story-promo-actions .tool-btn { position:relative; overflow:hidden; min-height:56px; padding:8px 14px 8px 9px; border:1px solid transparent; font-size:12px; letter-spacing:.01em; }
+  .story-promo-actions .tool-btn::before { content:""; position:absolute; inset:0; background:linear-gradient(110deg,transparent 28%,rgba(255,255,255,.2) 48%,transparent 68%); transform:translateX(-130%); transition:transform .6s ease; pointer-events:none; }
+  .story-promo-actions .tool-btn:hover:not([disabled])::before { transform:translateX(130%); }
+  .story-promo-actions .tool-btn .tool-action-icon { position:relative; z-index:1; width:36px; height:36px; padding:8px; border-radius:11px; stroke-width:1.8; }
+  .story-promo-actions .tool-btn span,.story-promo-actions .tool-btn b { position:relative; z-index:1; }
+  .story-promo-actions .tool-btn b { margin-left:auto; font-size:17px; font-weight:500; opacity:.72; transition:transform .2s; }
+  .story-promo-actions .tool-btn:hover:not([disabled]) b { transform:translateX(3px); }
+  .story-generate-btn { background:linear-gradient(135deg,#0b4939,#16735a)!important; border-color:#247d64!important; }
+  .story-generate-btn .tool-action-icon { background:rgba(255,255,255,.15); color:#d8ff83; }
+  .story-download-btn { background:linear-gradient(135deg,#537f73,#6c9d8e)!important; border-color:#80ad9f!important; }
+  .story-download-btn .tool-action-icon { background:rgba(255,255,255,.18); color:#fff; }
+  .story-download-btn[disabled] { filter:saturate(.35); opacity:.62!important; }
+  .story-share-btn { background:linear-gradient(135deg,#d92f70,#a72491)!important; border-color:#e15c91!important; }
+  .story-share-btn .tool-action-icon { background:rgba(255,255,255,.16); color:#fff; }
+  .story-share-btn b { font-size:18px; }
+  .story-preview-wrap { gap:14px; padding:22px; border-radius:24px; background:linear-gradient(150deg,#f8fcf8,#edf6ef); box-shadow:inset 0 1px 0 #fff; }
+  .story-preview-head { display:flex; align-items:center; justify-content:space-between; width:min(100%,270px); color:#254b3c; font-size:11px; font-weight:800; }
+  .story-preview-head > span:first-child,.story-preview-status { display:inline-flex; align-items:center; gap:6px; }
+  .story-preview-head svg { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .story-preview-status { color:#43815f; font-size:10px; font-weight:700; }
+  .story-preview-status i { width:6px; height:6px; border-radius:50%; background:#4bc47d; box-shadow:0 0 0 3px rgba(75,196,125,.15); }
+  .story-preview-note b { color:#2d6c51; font-weight:800; }
+  @media (max-width:760px) { .story-promo-card { grid-template-columns:1fr; gap:22px; } .story-promo-copy { padding:0; } .story-preview-wrap { order:-1; } .story-preview { width:min(100%, 220px); } .story-promo-actions { display:grid; grid-template-columns:1fr 1fr; } .story-promo-actions .tool-btn { width:100%; } }
+  @media (max-width:420px) { .story-promo-actions { grid-template-columns:1fr; } }
+</style>
+  <style id="install-prompt-style">
+    .install-prompt { position:fixed; z-index:2500; right:18px; bottom:18px; display:none; align-items:center; gap:11px; width:min(390px,calc(100% - 28px)); padding:11px 12px; border:1px solid rgba(255,255,255,.22); border-radius:18px; background:linear-gradient(135deg,#123d32,#1d634d); color:#fff; box-shadow:0 18px 45px rgba(3,28,19,.3); }
+    .install-prompt.is-visible { display:flex; animation:installPromptIn .35s ease both; }
+    .install-prompt-icon { display:grid; place-items:center; width:40px; height:40px; flex:0 0 auto; border-radius:12px; background:#ffd166; color:#174532; }
+    .install-prompt-icon svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .install-prompt-copy { display:grid; gap:3px; min-width:0; }
+    .install-prompt-copy strong { font-size:12px; }
+    .install-prompt-copy span { color:rgba(255,255,255,.72); font-size:9px; line-height:1.4; }
+    .install-prompt-action { border:0; border-radius:10px; padding:10px 13px; background:#ffd166; color:#174532; font-size:11px; font-weight:900; cursor:pointer; }
+    .install-prompt-close { align-self:flex-start; border:0; background:transparent; color:rgba(255,255,255,.7); padding:0 2px; font-size:20px; line-height:1; cursor:pointer; }
+    .install-prompt-action:hover { background:#ffe29a; }
+    .install-prompt-close:hover { color:#fff; }
+    @keyframes installPromptIn { from { opacity:0; transform:translateY(14px) scale(.97); } to { opacity:1; transform:none; } }
+    @media (min-width:768px), (pointer:coarse) and (min-width:768px) { .install-prompt { display:none!important; } }
+    @media (max-width:430px) { .install-prompt { right:10px; bottom:10px; width:calc(100% - 20px); } .install-prompt-copy span { font-size:8px; } .install-prompt-action { padding:9px 11px; } }
+    @media (prefers-reduced-motion:reduce) { .install-prompt.is-visible { animation:none; } }
+  </style>
 </head>
 <body>
 
@@ -815,18 +1089,39 @@
       <p>Discovering Kerala for you</p>
     </div>
   </div>
+  <aside class="install-prompt" id="installPrompt" aria-live="polite" aria-label="Install Naatilevide app">
+    <div class="install-prompt-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/><rect x="4" y="3" width="16" height="18" rx="4"/></svg></div>
+    <div class="install-prompt-copy"><strong>Install Naatilevide</strong><span>Get a faster Kerala travel app experience.</span></div>
+    <button class="install-prompt-action" id="installAppButton" type="button">Install</button>
+    <button class="install-prompt-close" id="dismissInstallButton" type="button" aria-label="Dismiss install suggestion">×</button>
+  </aside>
+  <div class="support-popup" id="supportPopup" role="dialog" aria-modal="true" aria-labelledby="supportPopupTitle">
+    <div class="support-popup-card">
+      <button class="support-popup-close" id="supportPopupClose" type="button" aria-label="Close support message">×</button>
+      <span class="support-popup-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h12v5a6 6 0 0 1-6 6h0a6 6 0 0 1-6-6V8Zm12 1h1a3 3 0 0 1 0 6h-1.5M3 21h16M8 4c0-1 1-1 1-2M12 4c0-1 1-1 1-2"/></svg></span>
+      <span class="support-popup-badge">Keep Kerala explorable</span>
+      <h2 id="supportPopupTitle">Help Naatilevide <span>grow?</span></h2>
+      <p>Naatilevide helps travellers discover Kerala’s hidden places, waterfalls, hill stations and unforgettable experiences. Your small support keeps this guide fresh, useful and online.</p>
+      <div class="support-popup-tags"><span> Discover</span><span> Explore</span><span> Support</span></div>
+      <div class="support-popup-actions"><a class="support-popup-link" href="https://buymeacoffee.com/abidsubair" target="_blank" rel="noopener">Buy us a chai ↗</a><span class="support-popup-note">Every chai helps the journey.</span></div>
+    </div>
+  </div>
 
   <div class="topbar"><div class="container"><span>കേരളത്തെ കണ്ടെത്താം · DISCOVER YOUR NEXT DESTINATION</span><span id="todayLabel">A JOURNEY STARTS HERE</span></div></div>
   <header>
     <div class="container nav">
       <a class="brand" href="#" aria-label="Naatilevide home"><span class="brand-mark">n.</span><span class="brand-name">naatilevide<span>?</span></span></a>
       <nav class="navlinks" id="navLinks">
-        <a href="#explore">Explore</a><a href="#map">Map</a><a href="#districts">Districts</a><a href="#savedPlaces">Saved</a><a href="#about">About</a>
+        <a href="#explore"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.2 5.3L20 10l-5.8 1.7L12 17l-2.2-5.3L4 10l5.8-1.7L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 16Z"/></svg>Explore</a><a href="#map"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18-6 3V6l6-3 6 3 6-3v15l-6 3-6-3Z"/><path d="M9 3v15M15 6v15"/></svg>Map</a><a href="#districts"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>Districts</a><a href="#savedPlaces"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 20-1.5-1.4C5.4 14 2 10.9 2 7.1A4.9 4.9 0 0 1 7 2a5.4 5.4 0 0 1 5 3.1A5.4 5.4 0 0 1 17 2a4.9 4.9 0 0 1 5 5.1c0 3.8-3.4 6.9-8.5 11.5L12 20Z"/></svg>Saved</a><a href="#about"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7h.01"/></svg>About</a><a class="nav-add-link" href="#contribute"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add a spot</a>
       </nav>
-      <a class="nav-cta" href="#explore">Find a place ↗</a>
-      <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+      <a class="nav-cta" href="#contribute">Add a spot <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </header>
+  <a class="coffee-support" href="https://buymeacoffee.com/abidsubair" target="_blank" rel="noopener" aria-label="Buy me a coffee">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h1a3 3 0 0 1 0 6h-1.3A6.5 6.5 0 0 1 11.5 19H9a6 6 0 0 1-6-6V7h15v1Zm1 2h-1v2h1a1 1 0 0 0 0-2ZM5 9v4a4 4 0 0 0 4 4h2.5A4.5 4.5 0 0 0 16 12.5V9H5Zm-2 12h15v2H3v-2Z"/></svg>
+    <span>Buy Me a Coffee</span>
+  </a>
 
   <main>
     <section class="hero hero-fullscreen">
@@ -841,7 +1136,7 @@
           <p class="hero-copy">From misty hilltops to quiet beaches, discover beautiful places across Kerala. Search a destination, explore its story and plan where to go next.</p>
           <form class="search-panel" id="searchForm">
             <span class="search-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width ="23" height="23"><!--!Font Awesome Pro v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc.--><path fill="rgb(0, 0, 0)" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM288 176c0-44.2-35.8-80-80-80s-80 35.8-80 80c0 48.8 46.5 111.6 68.6 138.6 6 7.3 16.8 7.3 22.7 0 22.1-27 68.6-89.8 68.6-138.6zm-112 0a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></svg></span>
-            <input id="searchInput" type="search" placeholder="Search places, districts or experiences…" aria-label="Search destinations">
+            <input id="searchInput" type="search" placeholder="Search Kerala places…" aria-label="Search destinations">
             <button type="button" class="nearby-btn" id="nearbyBtn" aria-label="Find places near my current location" title="Find places near me">
               <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" width="18" height="18"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path fill="rgb(43, 90, 65)" d="M288-16c17.7 0 32 14.3 32 32l0 18.3c98.1 14 175.7 91.6 189.7 189.7l18.3 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-18.3 0c-14 98.1-91.6 175.7-189.7 189.7l0 18.3c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-18.3C157.9 463.7 80.3 386.1 66.3 288L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l18.3 0C80.3 125.9 157.9 48.3 256 34.3L256 16c0-17.7 14.3-32 32-32zM128 256a160 160 0 1 0 320 0 160 160 0 1 0 -320 0zm160-96a96 96 0 1 1 0 192 96 96 0 1 1 0-192z"/></svg></span><span class="nearby-label">Near me</span>
             </button>
@@ -851,6 +1146,11 @@
             Allow location access to discover nearby places.
           </div>
           <div class="hero-meta"><span><b>14</b> districts</span><span><b id="placeCount">12</b> curated places</span><span>One beautiful Kerala</span></div>
+          <a class="hero-promo" href="#storyPromotion" aria-label="Create a personalised Kerala Instagram Story">
+            <span class="hero-promo-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span>
+            <span class="hero-promo-copy"><span class="hero-promo-tag">NEW FEATURE</span><strong>Share your Kerala moment</strong><small>Create a personalised Instagram Story in seconds</small></span>
+            <span class="hero-promo-arrow" aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
     </section>
@@ -859,15 +1159,15 @@
       <div class="container">
         <div class="section-head"><div><div class="section-kicker">01 / Find your place</div><h2>Places worth the journey.</h2></div><p class="section-desc">Browse handpicked destinations across Kerala. Search by name, district or the kind of experience you are looking for.</p></div>
         <div class="filters" id="filters">
-          <button class="filter-btn active" data-category="All">All places</button>
-          <button class="filter-btn" data-category="Hill Station">Hill stations</button>
-          <button class="filter-btn" data-category="Waterfall">Waterfalls</button>
-          <button class="filter-btn" data-category="Beach">Beaches</button>
-          <button class="filter-btn" data-category="Nature">Nature</button>
-          <button class="filter-btn" data-category="Heritage">Heritage</button>
-          <select class="district-select" id="districtFilter" aria-label="Filter by district"><option value="All">All districts</option></select>
+          <button class="filter-btn active" data-category="All"><svg class="filter-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z"/></svg>All places</button>
+          <button class="filter-btn" data-category="Hill Station"><svg class="filter-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 19 7-12 4 7 2-3 5 8H3Z"/></svg>Hill stations</button>
+          <button class="filter-btn" data-category="Waterfall"><svg class="filter-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c0 4-4 5-4 9a4 4 0 0 0 8 0c0-4-4-5-4-9Z"/><path d="M6 19c2 2 4 2 6 0s4-2 6 0"/></svg>Waterfalls</button>
+          <button class="filter-btn" data-category="Beach"><svg class="filter-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="17" cy="7" r="3"/><path d="M3 18c3-5 6-5 9-2s6 3 9-2M3 21h18"/></svg>Beaches</button>
+          <button class="filter-btn" data-category="Nature"><svg class="filter-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4C10 4 5 8 5 14c0 3 2 5 5 5 6 0 9-6 9-15Z"/><path d="M5 20c2-5 5-8 10-11"/></svg>Nature</button>
+          <button class="filter-btn" data-category="Heritage"><svg class="filter-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-5 9 5H3ZM5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg>Heritage</button>
+          <div class="district-filter-wrap"><svg class="district-filter-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.2"/></svg><select class="district-select" id="districtFilter" aria-label="Filter by district"><option value="All">All districts</option></select><svg class="district-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></div>
         </div>
-        <div class="tool-nav"><button type="button" id="listViewBtn">List view</button><button type="button" id="cardViewBtn">Card view</button><a href="#map">Open map ↓</a></div><div class="places-grid" id="placesGrid"></div>
+        <div class="tool-nav"><button type="button" id="listViewBtn"><svg class="view-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/></svg>List view</button><button type="button" id="cardViewBtn"><svg class="view-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>Card view</button><a href="#map"><svg class="view-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.2"/></svg>Open map</a></div><div class="places-grid" id="placesGrid"></div>
         <div class="places-pagination"><button type="button" id="seeMorePlacesBtn">See More Places</button><p id="placesPaginationInfo" aria-live="polite"></p></div>
         <div class="ad-slot" aria-label="Advertisement space">Advertisement space · AdSense placement</div>
       </div>
@@ -879,8 +1179,8 @@
           <div class="section-kicker">02 / Explore on the map</div>
           <h2>See Kerala<br>from here.</h2>
           <p>Get a geographical view of selected destinations. Select a marker to see the place name and open its details.</p>
-          <div class="map-points"><div class="map-point"><span></span> Discover destinations by location</div><div class="map-point"><span>↗</span> Open directions in Google Maps</div><div class="map-point"><span>♡</span> Save places you want to visit</div></div>
-          <a class="btn" href="#districts">Explore districts ↗</a>
+          <div class="map-points"><div class="map-point"><span><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.2"/></svg></span> Discover destinations by location</div><div class="map-point"><span><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span> Open directions in Google Maps</div><div class="map-point"><span><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 20-1.5-1.4C5.4 14 2 10.9 2 7.1A4.9 4.9 0 0 1 7 2a5.4 5.4 0 0 1 5 3.1A5.4 5.4 0 0 1 17 2a4.9 4.9 0 0 1 5 5.1c0 3.8-3.4 6.9-8.5 11.5L12 20Z"/></svg></span> Save places you want to visit</div></div>
+          <a class="btn" href="#districts">Explore districts <svg class="feature-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
         </div>
         <div><div id="keralaMap" role="application" aria-label="Map of Kerala destinations"></div><div class="map-note">Map data © OpenStreetMap contributors · Map tiles subject to OpenStreetMap usage policy.</div></div>
       </div>
@@ -894,10 +1194,10 @@
     </section>
 
     
-    <section class="section extra-tools" id="savedPlaces"><div class="container"><div class="section-head"><div><div class="section-kicker">05 / Your shortlist</div><h2>Saved & recently viewed.</h2></div><p class="section-desc">Your lists are stored only in this browser.</p></div><div class="tool-grid"><article class="tool-card"><h3>Favorites</h3><div id="savedList" class="tool-result">No saved places yet.</div></article><article class="tool-card"><h3>Recently viewed</h3><div id="recentList" class="tool-result">No recently viewed places yet.</div></article></div></div></section>
+    <section class="section extra-tools" id="savedPlaces"><div class="container"><div class="section-head"><div><div class="section-kicker">05 / Your shortlist</div><h2>Saved & recently viewed.</h2></div><p class="section-desc">Your lists are stored only in this browser.</p></div><div class="tool-grid saved-tool-grid"><article class="tool-card saved-tool-card"><h3><span class="tool-heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 20-1.5-1.4C5.4 14 2 10.9 2 7.1A4.9 4.9 0 0 1 7 2a5.4 5.4 0 0 1 5 3.1A5.4 5.4 0 0 1 17 2a4.9 4.9 0 0 1 5 5.1c0 3.8-3.4 6.9-8.5 11.5L12 20Z"/></svg></span>Favorites</h3><div id="savedList" class="tool-result">No saved places yet.</div></article><article class="tool-card saved-tool-card"><h3><span class="tool-heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Recently viewed</h3><div id="recentList" class="tool-result">No recently viewed places yet.</div></article></div></div></section>
     
     <section class="section extra-tools" id="hiddenKerala"><div class="container"><div class="section-head"><div><div class="section-kicker">07 / Beyond the usual</div><h2>Hidden Kerala collection.</h2></div><p class="section-desc">A discovery shelf. Places shown here are drawn from the current directory; they are not all verified hidden gems.</p></div><div class="places-grid" id="hiddenGrid"></div></div></section>
-    <section class="section extra-tools" id="contribute"><div class="container"><div class="section-head"><div><div class="section-kicker">08 / Help improve the directory</div><h2>Suggest or correct a place.</h2></div><p class="section-desc">Your email app will open with a pre-filled message addressed to naatilevide.in@gmail.com. Review it and press Send; submissions are not sent automatically.</p></div><div class="tool-grid"><article class="tool-card"><h3>Suggest a place</h3><label>Place name<input id="suggestName" placeholder="Enter place name"></label><label>District<input id="suggestDistrict" placeholder="District"></label><label>Details<textarea id="suggestDetails" rows="3" placeholder="Locality, category, coordinates or source"></textarea></label><button class="tool-btn" id="suggestSend">Prepare suggestion email</button></article><article class="tool-card"><h3>Report incorrect information</h3><label>Place<input id="reportPlace" placeholder="Place name"></label><label>What is incorrect?<textarea id="reportDetails" rows="3" placeholder="Describe the correction and source"></textarea></label><button class="tool-btn" id="reportSend">Prepare correction email</button></article></div></div></section>
+    <section class="section extra-tools contribute-section" id="contribute"><div class="container"><div class="section-head"><div><div class="section-kicker">08 / Help improve the directory</div><h2>Suggest or correct a place.</h2></div><p class="section-desc">Know a beautiful spot or found something that needs fixing? Send us the details and help keep Kerala’s guide useful.</p></div><div class="tool-grid contribute-grid"><article class="tool-card contribute-card"><div class="contribute-card-head"><span class="form-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.2"/></svg></span><div><h3>Suggest a place</h3><p>Share a destination worth discovering.</p></div></div><label>Place name<input id="suggestName" placeholder="Enter place name"></label><label>District<input id="suggestDistrict" placeholder="Choose a district"></label><label>Details<textarea id="suggestDetails" rows="3" placeholder="Locality, category, coordinates or source"></textarea></label><button class="tool-btn" id="suggestSend"><svg class="form-button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>Prepare suggestion email</button></article><article class="tool-card contribute-card"><div class="contribute-card-head"><span class="form-icon report-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg></span><div><h3>Report incorrect information</h3><p>Help us keep every detail accurate.</p></div></div><label>Place<input id="reportPlace" placeholder="Place name"></label><label>What is incorrect?<textarea id="reportDetails" rows="3" placeholder="Describe the correction and source"></textarea></label><button class="tool-btn" id="reportSend"><svg class="form-button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>Prepare correction email</button></article></div></div></section>
 
 
 <section class="section extra-tools" id="openKeralaPlaces"><div class="container">
@@ -924,6 +1224,26 @@
     <section class="section extra-tools" id="eventsCalendar"><div class="container"><div class="section-head"><div><div class="section-kicker">13 / What's happening</div><h2>Events & festivals finder.</h2></div><p class="section-desc">Search for current local events and festivals. Dates and schedules must be confirmed with organizers.</p></div><div class="tool-card"><label>District<select id="eventDistrict"></select></label><label>Month<input id="eventMonth" type="month"></label><a class="tool-btn" id="eventSearch" target="_blank" rel="noopener" href="https://www.google.com/search?q=Kerala+events">Find events & festivals ↗</a></div></div></section>
     <section class="section extra-tools" id="photoSpots"><div class="container"><div class="section-head"><div><div class="section-kicker">14 / Capture Kerala</div><h2>Photo spots & viewpoints.</h2></div><p class="section-desc">Browse scenic destinations from the current directory and discover photography viewpoints nearby.</p></div><div class="places-grid" id="photoGrid"></div></div></section>
     <section class="section extra-tools" id="travelAssistant"><div class="container"><div class="section-head"><div><div class="section-kicker">15 / Your travel companion</div><h2>Smart travel assistant.</h2></div><p class="section-desc">Generate a basic itinerary from this site's directory using your available days and budget. This is a local planning helper, not a connected AI service.</p></div><div class="tool-grid"><article class="tool-card"><label>Number of days<input id="assistantDays" type="number" min="1" max="14" value="2"></label><label>Budget per person (₹)<input id="assistantBudget" type="number" min="0" value="3000"></label><label>Preferred experience<select id="assistantType"><option value="All">Any experience</option><option>Hill Station</option><option>Beach</option><option>Waterfall</option><option>Nature</option><option>Heritage</option></select></label><label>Starting district<select id="assistantDistrict"></select></label><button class="tool-btn" id="generateItinerary">Create my itinerary</button></article><article class="tool-card"><h3>Your suggested itinerary</h3><div id="assistantResult" class="tool-result">Enter your preferences and generate a sample itinerary.</div></article></div></div></section>
+
+    <section class="section extra-tools" id="storyPromotion">
+      <div class="container">
+        <div class="section-head"><div><div class="section-kicker">16 / Share the journey</div><h2>Promote NaatilEvide.in.</h2></div><p class="section-desc">Help more people discover Kerala's beautiful places with a personalised Instagram Story.</p></div>
+        <div class="tool-card story-promo-card">
+          <div class="story-promo-copy">
+            <div class="story-builder-badge"><span class="story-builder-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z"/><path d="m19 16 .7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16Z"/></svg></span><span>Story builder</span><span class="story-builder-badge-dot"></span><span>Ready to share</span></div>
+            <h3>Make it yours.</h3>
+            <p>Enter your name and create a ready-to-share 9:16 promotional Story. Review it before sharing — nothing is posted automatically.</p>
+            <form class="story-promo-form" id="storyPromoForm">
+              <label for="storyPromoName"><span class="story-field-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>Your name</span><input id="storyPromoName" type="text" maxlength="42" autocomplete="name" placeholder="Enter your name" required></label>
+              <label for="storyPromoPlace"><span class="story-field-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Favourite place in Kerala</span><input id="storyPromoPlace" type="text" maxlength="48" placeholder="e.g. Munnar, Varkala or Wayanad" required></label>
+              <div class="story-promo-actions"><button class="tool-btn story-generate-btn" type="submit" id="generateStoryPromo"><svg class="tool-action-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5L12 3Z"></path><path d="m19 16 .7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16Z"></path></svg><span>Generate my promotion</span><b aria-hidden="true">→</b></button><button class="tool-btn story-download-btn" type="button" id="downloadStoryPromo" disabled><svg class="tool-action-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"></path></svg><span>Download image</span></button><button class="tool-btn story-share-btn" type="button" id="shareStoryPromo" disabled><svg class="tool-action-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5h.01"></path></svg><span>Share to Instagram Story</span><b aria-hidden="true">↗</b></button></div>
+              <p class="story-promo-status" id="storyPromoStatus" role="status" aria-live="polite">Enter your name and favourite place to create your personalised Story.</p>
+            </form>
+          </div>
+          <div class="story-preview-wrap"><div class="story-preview-head"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 15 3-3 2 2 2-2 3 3"/></svg>Live preview</span><span class="story-preview-status"><i></i>Ready</span></div><canvas class="story-preview" id="storyPromoCanvas" width="1080" height="1920" aria-label="Instagram Story preview"></canvas><p class="story-preview-note">Instagram Story <b>9:16</b> · 1080 × 1920</p></div>
+        </div>
+      </div>
+    </section>
 
     <section class="section" id="about">
       <div class="container">
@@ -2293,8 +2613,8 @@
       if(!filtered.length){grid.innerHTML='<div class="empty">No places match your search. Try another place or district.</div>';document.getElementById("seeMorePlacesBtn").hidden=true;document.getElementById("placesPaginationInfo").textContent="";return;}
       const visible=filtered.slice(0,visiblePlacesCount);
       grid.innerHTML=visible.map(p=>`<article class="place-card">
-        <div class="place-image"><img src="${p.image}" alt="${escapeHTML(p.name)}" loading="lazy"><span class="place-badge">${escapeHTML(p.category)}</span><button class="save-btn ${saved.has(p.id)?"saved":""}" data-save="${p.id}" aria-label="Save ${escapeHTML(p.name)}">${saved.has(p.id)?"♥":"♡"}</button></div>
-        <div class="place-info"><div class="place-location">${escapeHTML(p.district)} · Kerala</div><h3>${escapeHTML(p.name)}</h3><p>${escapeHTML(p.description)}</p><div class="place-bottom"><span>${userCoordinates?`⌖ ${p.distance.toFixed(1)} km away`:`⌖ ${escapeHTML(p.tag)}`}</span><span><button class="details-btn" data-details="${p.id}">View details ↗</button><button class="place-share" data-share="${p.id}" aria-label="Share ${escapeHTML(p.name)}">Share</button></span></div></div>
+        <div class="place-image"><img src="${p.image}" alt="${escapeHTML(p.name)}" loading="lazy"><span class="place-badge">${escapeHTML(p.category)}</span><button class="save-btn ${saved.has(p.id)?"saved":""}" data-save="${p.id}" aria-label="Save ${escapeHTML(p.name)}"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 20-1.5-1.4C5.4 14 2 10.9 2 7.1A4.9 4.9 0 0 1 7 2a5.4 5.4 0 0 1 5 3.1A5.4 5.4 0 0 1 17 2a4.9 4.9 0 0 1 5 5.1c0 3.8-3.4 6.9-8.5 11.5L12 20Z"/></svg></button></div>
+        <div class="place-info"><div class="place-location"><svg class="location-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.2"/></svg>${escapeHTML(p.district)} · Kerala</div><h3>${escapeHTML(p.name)}</h3><p>${escapeHTML(p.description)}</p><div class="place-bottom"><span><svg class="location-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.2"/></svg>${userCoordinates?`${p.distance.toFixed(1)} km away`:`${escapeHTML(p.tag)}`}</span><span><button class="details-btn" data-details="${p.id}">View details <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button><button class="place-share" data-share="${p.id}" aria-label="Share ${escapeHTML(p.name)}"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.3 10.8 7.4-4.5M8.3 13.2l7.4 4.5"/></svg><span>Share</span></button></span></div></div>
       </article>`).join("");
       const moreButton=document.getElementById("seeMorePlacesBtn");
       moreButton.hidden=visible.length>=filtered.length;
@@ -2341,7 +2661,7 @@
         districtSelect.value="All";
         document.querySelectorAll(".filter-btn").forEach(b=>b.classList.toggle("active",b.dataset.category==="All"));
         status.textContent="Location enabled. Showing destinations nearest to you first.";
-        button.innerHTML='<span aria-hidden="true">✓</span> Nearby places enabled';
+ button.innerHTML='<svg class="nearby-enabled-icon" role="img" aria-label="Nearby places enabled" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>';
         button.disabled=false;
         renderPlaces();
         document.getElementById("explore").scrollIntoView({behavior:"smooth"});
@@ -2377,7 +2697,7 @@
     document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
 
     const districtGrid=document.getElementById("districtGrid");
-    districtGrid.innerHTML=districts.map((d,i)=>`<button class="district-card" data-district="${escapeHTML(d)}"><strong>${escapeHTML(d)}</strong><span>↗</span></button>`).join("");
+    districtGrid.innerHTML=districts.map((d,i)=>`<button class="district-card" data-district="${escapeHTML(d)}"><strong><svg class="district-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.2"/></svg>${escapeHTML(d)}</strong><span aria-hidden="true"><svg class="district-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>`).join("");
     districtGrid.addEventListener("click",e=>{const b=e.target.closest("[data-district]");if(!b)return;activeDistrict=b.dataset.district;districtSelect.value=activeDistrict;activeCategory="All";document.querySelectorAll(".filter-btn").forEach(x=>x.classList.toggle("active",x.dataset.category==="All"));searchTerm="";document.getElementById("searchInput").value="";renderPlaces();document.getElementById("explore").scrollIntoView({behavior:"smooth"});});
 
     function showToast(message){const t=document.getElementById("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
@@ -2406,14 +2726,12 @@
     // Local-only utilities: no account or backend required.
     const readStore=(key,fallback=[])=>{try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback));}catch{return fallback;}};
     let recentIds=readStore("naatilevide-recent",[]);
-    const themeButton=document.createElement("button");themeButton.className="theme-toggle";themeButton.type="button";themeButton.textContent="☾ Theme";document.body.appendChild(themeButton);
-    if(localStorage.getItem("naatilevide-theme")==="dark")document.body.classList.add("dark-mode");
-    themeButton.addEventListener("click",()=>{document.body.classList.toggle("dark-mode");localStorage.setItem("naatilevide-theme",document.body.classList.contains("dark-mode")?"dark":"light");});
     function drawLocalLists(){
       const byIds=ids=>ids.map(id=>places.find(p=>p.id===id)).filter(Boolean);
-      document.getElementById("savedList").innerHTML=byIds([...saved]).map(p=>`<button data-open-local="${p.id}">${escapeHTML(p.name)} · ${escapeHTML(p.district)}</button>`).join("")||"No saved places yet.";
-      document.getElementById("recentList").innerHTML=byIds(recentIds).map(p=>`<button data-open-local="${p.id}">${escapeHTML(p.name)} · ${escapeHTML(p.district)}</button>`).join("")||"No recently viewed places yet.";
-      document.getElementById("hiddenGrid").innerHTML=places.filter(p=>["Vagamon","Thenmala","Kumarakom","Silent Valley","Edakkal Caves"].includes(p.name)).map(p=>`<article class="place-card"><div class="place-image"><img src="${p.image}" alt="${escapeHTML(p.name)}" loading="lazy"></div><div class="place-info"><div class="place-location">${escapeHTML(p.district)} · Kerala</div><h3>${escapeHTML(p.name)}</h3><p>${escapeHTML(p.description)}</p><button class="details-btn" data-hidden-open="${p.id}">View details ↗</button></div></article>`).join("");
+      const localPlaceIcon='<svg class="local-place-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.2"/></svg>';
+      document.getElementById("savedList").innerHTML=byIds([...saved]).map(p=>`<button data-open-local="${p.id}">${localPlaceIcon}<span>${escapeHTML(p.name)}<small>${escapeHTML(p.district)}</small></span></button>`).join("")||"No saved places yet.";
+      document.getElementById("recentList").innerHTML=byIds(recentIds).map(p=>`<button data-open-local="${p.id}">${localPlaceIcon}<span>${escapeHTML(p.name)}<small>${escapeHTML(p.district)}</small></span></button>`).join("")||"No recently viewed places yet.";
+      document.getElementById("hiddenGrid").innerHTML=places.filter(p=>["Vagamon","Thenmala","Kumarakom","Silent Valley","Edakkal Caves"].includes(p.name)).map(p=>`<article class="place-card"><div class="place-image"><img src="${p.image}" alt="${escapeHTML(p.name)}" loading="lazy"></div><div class="place-info"><div class="place-location"><svg class="location-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.2"/></svg>${escapeHTML(p.district)} · Kerala</div><h3>${escapeHTML(p.name)}</h3><p>${escapeHTML(p.description)}</p><button class="details-btn" data-hidden-open="${p.id}">View details ↗</button></div></article>`).join("");
     }
     drawLocalLists();
     document.getElementById("savedPlaces").addEventListener("click",e=>{const b=e.target.closest("[data-open-local]");if(b)openPlace(Number(b.dataset.openLocal));});
@@ -2485,7 +2803,7 @@
     function updateEvents(){const d=document.getElementById('eventDistrict').value,m=document.getElementById('eventMonth').value;document.getElementById('eventSearch').href=webSearch(`Kerala festivals events ${d==='All'?'':d} ${m||''}`);}
     document.getElementById('eventDistrict').addEventListener('change',updateEvents);document.getElementById('eventMonth').addEventListener('change',updateEvents);updateEvents();
     // Photo discovery uses existing destinations only; no invented photo coordinates.
-    document.getElementById('photoGrid').innerHTML=places.filter(p=>['Hill Station','Beach','Waterfall','Nature'].includes(p.category)).map(p=>`<article class="place-card"><div class="place-image"><img src="${p.image}" alt="${escapeHTML(p.name)}" loading="lazy"></div><div class="place-info"><div class="place-location">${escapeHTML(p.district)} · ${escapeHTML(p.category)}</div><h3>${escapeHTML(p.name)}</h3><p>Explore viewpoints and photography locations around this destination.</p><a class="details-btn" target="_blank" rel="noopener" href="${mapsSearch('viewpoints photography spots near '+p.name+' Kerala')}">Find photo spots ↗</a></div></article>`).join('');
+    document.getElementById('photoGrid').innerHTML=places.filter(p=>['Hill Station','Beach','Waterfall','Nature'].includes(p.category)).map(p=>`<article class="place-card"><div class="place-image"><img src="${p.image}" alt="${escapeHTML(p.name)}" loading="lazy"></div><div class="place-info"><div class="place-location"><svg class="location-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.2"/></svg>${escapeHTML(p.district)} · ${escapeHTML(p.category)}</div><h3>${escapeHTML(p.name)}</h3><p>Explore viewpoints and photography locations around this destination.</p><a class="details-btn" target="_blank" rel="noopener" href="${mapsSearch('viewpoints photography spots near '+p.name+' Kerala')}">Find photo spots ↗</a></div></article>`).join('');
     // Transparent, local itinerary suggestions; not marketed as generative AI.
     document.getElementById('generateItinerary').addEventListener('click',()=>{const days=Math.max(1,Math.min(14,Number(document.getElementById('assistantDays').value)||1)),budget=Math.max(0,Number(document.getElementById('assistantBudget').value)||0),type=document.getElementById('assistantType').value,dist=document.getElementById('assistantDistrict').value;let pool=places.filter(p=>(type==='All'||p.category===type)&&(dist==='All'||p.district===dist));if(!pool.length)pool=places.filter(p=>type==='All'||p.category===type);const count=Math.min(pool.length,days*2);const chosen=pool.slice(0,count);document.getElementById('assistantResult').innerHTML=chosen.length?`<p><strong>${days}-day sample plan · ₹${budget.toLocaleString('en-IN')} per person</strong></p>${Array.from({length:days},(_,i)=>{const a=chosen.slice(i*2,i*2+2);return `<p><strong>Day ${i+1}</strong><br>${a.length?a.map(p=>`${escapeHTML(p.name)} (${escapeHTML(p.district)})`).join(' → '):'Keep this day flexible or add more destinations.'}</p>`}).join('')}<small>This does not calculate actual transport, accommodation or entry costs. Check distances and travel times before booking.</small>`:'No matching places in the current directory. Try another district or experience.';});
 
@@ -2517,7 +2835,140 @@
         hideSplash();
       }
     })();
+    (() => {
+      const popup = document.getElementById("supportPopup");
+      const close = () => popup.classList.remove("show");
+      document.getElementById("supportPopupClose").addEventListener("click", close);
+      popup.addEventListener("click", event => { if (event.target === popup) close(); });
+      document.addEventListener("keydown", event => { if (event.key === "Escape") close(); });
+      setTimeout(() => popup.classList.add("show"), 4200);
+    })();
   </script>
 
+<script id="discovery-tool-icons">
+  (() => {
+    const icons = {
+      osmSearchButton: '<circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path>',
+      findNearbyPlaces: '<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"></path><circle cx="12" cy="10" r="2.3"></circle>',
+      weatherSearch: '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"></path>',
+      foodSearch: '<path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M16 3v18M16 3c3 2 3 7 0 9"></path>',
+      activitySearch: '<path d="m4 19 6-14 4 8 3-4 3 10M4 19h16"></path>',
+      eventSearch: '<rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M8 3v4M16 3v4M4 10h16M8 14h2M14 14h2"></path>',
+      generateItinerary: '<path d="M5 5h14v14H5zM8 9h8M8 13h5"></path><path d="m15 16 2 2 4-5"></path>'
+    };
+    const ns = 'http://www.w3.org/2000/svg';
+    Object.entries(icons).forEach(([id, markup]) => {
+      const button = document.getElementById(id);
+      if (!button || button.querySelector('.tool-action-icon')) return;
+      const icon = document.createElementNS(ns, 'svg');
+      icon.setAttribute('class', id === 'generateItinerary' ? 'tool-action-icon' : 'tool-action-icon');
+      icon.setAttribute('viewBox', '0 0 24 24');
+      icon.setAttribute('aria-hidden', 'true');
+      icon.innerHTML = markup;
+      button.prepend(icon);
+    });
+    const categoryIcons = {
+      restaurants: '<path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M16 3v18M16 3c3 2 3 7 0 9"></path>',
+      hospitals: '<path d="M5 20V5h14v15M3 20h18M9 9h6M12 6v6"></path>',
+      hotels: '<path d="M4 18V6M4 14h16v4M8 14V9h5a3 3 0 0 1 3 3v2M4 20v-2M20 20v-2"></path>',
+      ATMs: '<rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 9h18M7 14h4"></path>'
+    };
+    document.querySelectorAll('[data-nearby-search]').forEach(link => {
+      if (link.querySelector('.tool-action-icon')) return;
+      const icon = document.createElementNS(ns, 'svg');
+      icon.setAttribute('class', 'tool-action-icon'); icon.setAttribute('viewBox', '0 0 24 24'); icon.setAttribute('aria-hidden', 'true'); icon.innerHTML = categoryIcons[link.dataset.nearbySearch] || categoryIcons.restaurants;
+      link.prepend(icon);
+    });
+  })();
+</script>
+<script id="story-promotion-script">
+  (() => {
+    const form = document.getElementById('storyPromoForm');
+    const nameInput = document.getElementById('storyPromoName');
+    const placeInput = document.getElementById('storyPromoPlace');
+    const canvas = document.getElementById('storyPromoCanvas');
+    const downloadButton = document.getElementById('downloadStoryPromo');
+    const shareButton = document.getElementById('shareStoryPromo');
+    const status = document.getElementById('storyPromoStatus');
+    if (!form || !nameInput || !canvas) return;
+    const ctx = canvas.getContext('2d');
+    let generatedName = '';
+    let generatedPlace = '';
+    let drawStory = (name) => {
+      const w = canvas.width, h = canvas.height;
+      const gradient = ctx.createLinearGradient(0, 0, w, h);
+      gradient.addColorStop(0, '#092f2a'); gradient.addColorStop(.48, '#0d5b49'); gradient.addColorStop(1, '#f27a52');
+      ctx.fillStyle = gradient; ctx.fillRect(0, 0, w, h);
+      const glow = ctx.createRadialGradient(w * .78, h * .18, 20, w * .78, h * .18, w * .65);
+      glow.addColorStop(0, 'rgba(255,220,130,.42)'); glow.addColorStop(1, 'rgba(255,220,130,0)'); ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(3,31,27,.34)'; ctx.beginPath(); ctx.moveTo(0, h * .7); ctx.bezierCurveTo(w*.2,h*.58,w*.38,h*.75,w*.56,h*.63); ctx.bezierCurveTo(w*.76,h*.5,w*.88,h*.68,w,h*.55); ctx.lineTo(w,h); ctx.lineTo(0,h); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#f9f7ed'; ctx.font = '800 54px Arial, sans-serif'; ctx.fillText('NAATILEVIDE.IN', 92, 150);
+      ctx.fillStyle = '#f3c46e'; ctx.font = '700 25px Arial, sans-serif'; ctx.letterSpacing = '4px'; ctx.fillText('DISCOVER YOUR NEXT DESTINATION', 94, 208);
+      ctx.letterSpacing = '0'; ctx.fillStyle = '#fff'; ctx.font = '800 92px Arial, sans-serif'; ctx.fillText('Your Kerala,', 88, 690); ctx.fillText('waiting to be', 88, 800); ctx.fillStyle = '#ffd07c'; ctx.fillText('explored.', 88, 910);
+      ctx.fillStyle = 'rgba(255,255,255,.88)'; ctx.font = '400 38px Arial, sans-serif'; ctx.fillText('Beautiful places. Local stories.', 92, 1030); ctx.fillText('One little escape at a time.', 92, 1085);
+      ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = '600 31px Arial, sans-serif'; ctx.fillText('Find your next place across Kerala', 92, 1660); ctx.fillStyle = '#fff'; ctx.font = '800 42px Arial, sans-serif'; ctx.fillText('naatilevide.in', 92, 1760);
+      ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(94, 1810); ctx.lineTo(w - 94, 1810); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,.78)'; ctx.font = '500 24px Arial, sans-serif'; ctx.fillText('Explore · Save · Share', 94, 1860);
+    };
+    drawStory = (name, place) => {
+      const w = canvas.width, h = canvas.height;
+      const rounded = (x, y, width, height, radius, fill) => { ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(x, y, width, height, radius); ctx.fill(); };
+      const pill = (text, x, y, angle, color, textColor) => { ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx.font = '800 25px Arial, sans-serif'; const width = ctx.measureText(text).width + 44; rounded(-width / 2, -25, width, 50, 25, color); ctx.fillStyle = textColor; ctx.textAlign = 'center'; ctx.fillText(text, 0, 9); ctx.restore(); };
+      const gradient = ctx.createLinearGradient(0, 0, w, h); gradient.addColorStop(0, '#7b22ff'); gradient.addColorStop(.56, '#7428e9'); gradient.addColorStop(1, '#5314b9'); ctx.fillStyle = gradient; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(213,155,255,.28)'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(30, 650); ctx.bezierCurveTo(170, 420, 360, 580, 260, 820); ctx.bezierCurveTo(130, 1110, 60, 1250, 300, 1370); ctx.stroke(); ctx.beginPath(); ctx.moveTo(760, 40); ctx.bezierCurveTo(1030, 160, 800, 370, 1010, 520); ctx.bezierCurveTo(1150, 620, 910, 750, 760, 660); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,.2)'; for (let i = 0; i < 16; i++) { ctx.beginPath(); ctx.arc(90 + (i % 4) * 34, 350 + Math.floor(i / 4) * 34, 5, 0, Math.PI * 2); ctx.fill(); }
+      pill('HILL STATIONS', 180, 330, -.35, '#f3c45d', '#12332b'); pill('WATERFALLS', 875, 145, .18, '#ef7651', '#fff'); pill('BEACH DAYS', 810, 285, .32, '#f5f6ef', '#12332b'); pill('HIDDEN GEMS', 925, 500, -.22, '#f3c45d', '#12332b'); pill('KERALA', 180, 1090, .28, '#ef7651', '#fff');
+      ctx.textAlign = 'left'; rounded(72, 58, 116, 116, 28, '#103f37'); ctx.fillStyle = '#fff'; ctx.font = '900 68px Arial, sans-serif'; ctx.fillText('n.', 96, 140); ctx.fillStyle = '#f17c58'; ctx.beginPath(); ctx.arc(170, 78, 10, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#f5f6ef'; ctx.font = '900 54px Arial, sans-serif'; ctx.fillText('naatilevide', 220, 137); ctx.fillStyle = '#f17c58'; ctx.font = '900 47px Arial, sans-serif'; ctx.fillText('?', 552, 137);
+      ctx.fillStyle = '#fff'; ctx.font = '900 78px Arial, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('DISCOVER', w / 2, 370); ctx.fillStyle = '#eaff45'; ctx.fillText('KERALA', w / 2, 455); ctx.font = '700 28px Arial, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillText('Find your next place.', w / 2, 515);
+      const phoneX = 255, phoneY = 610, phoneW = 570, phoneH = 930; rounded(phoneX + 14, phoneY + 22, phoneW, phoneH, 68, 'rgba(20,5,55,.35)'); rounded(phoneX, phoneY, phoneW, phoneH, 68, '#16121f'); rounded(phoneX + 20, phoneY + 22, phoneW - 40, phoneH - 44, 50, '#f4f0ff'); rounded(phoneX + 196, phoneY + 24, 178, 42, 22, '#16121f');
+      ctx.fillStyle = '#4c1c93'; ctx.textAlign = 'left'; ctx.font = '900 28px Arial, sans-serif'; ctx.fillText('naatilevide?', phoneX + 54, phoneY + 125); ctx.fillStyle = '#8c77aa'; ctx.font = '600 18px Arial, sans-serif'; ctx.fillText('Explore Kerala', phoneX + 54, phoneY + 157); rounded(phoneX + 48, phoneY + 190, phoneW - 96, 68, 22, '#e9e2ff'); ctx.fillStyle = '#6e5d8d'; ctx.font = '500 21px Arial, sans-serif'; ctx.fillText('Search places...', phoneX + 88, phoneY + 232);
+      ctx.fillStyle = '#241040'; ctx.font = '900 36px Arial, sans-serif'; ctx.fillText('Places worth', phoneX + 48, phoneY + 350); ctx.fillText('the journey.', phoneX + 48, phoneY + 395); rounded(phoneX + 48, phoneY + 435, phoneW - 96, 250, 30, '#6e29de'); ctx.fillStyle = '#eaff45'; ctx.font = '900 30px Arial, sans-serif'; ctx.fillText('KANTHALLOOR', phoneX + 78, phoneY + 505); ctx.fillStyle = '#fff'; ctx.font = '600 20px Arial, sans-serif'; ctx.fillText('Cool hills · fruit farms', phoneX + 78, phoneY + 545); ctx.fillStyle = '#241040'; ctx.font = '800 23px Arial, sans-serif'; ctx.fillText('View destination', phoneX + 78, phoneY + 640); rounded(phoneX + 48, phoneY + 725, 220, 58, 18, '#eaff45'); ctx.fillStyle = '#241040'; ctx.font = '800 20px Arial, sans-serif'; ctx.fillText('Save places', phoneX + 90, phoneY + 761);
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = '700 25px Arial, sans-serif'; ctx.fillText('Explore', phoneX + 115, phoneY + 855); ctx.fillText('Map', phoneX + 285, phoneY + 855); ctx.fillText('Saved', phoneX + 450, phoneY + 855);
+      const fitFont = (text, maxWidth, startSize, minSize) => { let size = startSize; do { ctx.font = '900 ' + size + 'px Arial, sans-serif'; size -= 2; } while (size > minSize && ctx.measureText(text).width > maxWidth); return ctx.font; };
+      ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.font = '700 28px Arial, sans-serif'; ctx.fillText('MY FAVOURITE PLACE', 88, 1660); ctx.fillStyle = '#eaff45'; fitFont((place || 'Your favourite place').toUpperCase(), 900, 78, 42); ctx.fillText((place || 'Your favourite place').toUpperCase(), 88, 1750); ctx.fillStyle = '#fff'; fitFont(name || 'Your name', 900, 54, 30); ctx.fillText(name || 'Your name', 88, 1835); ctx.font = '900 32px Arial, sans-serif'; ctx.fillText('naatilevide.in', 88, 1890);
+      rounded(phoneX + 48, phoneY + 435, phoneW - 96, 250, 30, '#6e29de'); ctx.fillStyle = '#eaff45'; ctx.font = '900 30px Arial, sans-serif'; ctx.fillText((place || 'KANTHALLOOR').slice(0, 16).toUpperCase(), phoneX + 78, phoneY + 505); ctx.fillStyle = '#fff'; ctx.font = '600 20px Arial, sans-serif'; ctx.fillText('Your favourite place', phoneX + 78, phoneY + 545);
+    };
+    const setReady = (message) => { downloadButton.disabled = false; shareButton.disabled = false; status.textContent = message; };
+    drawStory('your name');
+    form.addEventListener('submit', (event) => { event.preventDefault(); generatedName = nameInput.value.trim().replace(/\s+/g, ' '); generatedPlace = placeInput.value.trim().replace(/\s+/g, ' '); if (!generatedName || !generatedPlace) { (generatedName ? placeInput : nameInput).focus(); return; } drawStory(generatedName, generatedPlace); setReady('Your personalised Story is ready to download or share.'); });
+    downloadButton.addEventListener('click', () => { if (!generatedName) return; const link = document.createElement('a'); link.download = `naatilevide-story-${generatedName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'promotion'}.png`; link.href = canvas.toDataURL('image/png'); link.click(); status.textContent = 'Image downloaded. Open Instagram and add it to your Story.'; });
+    shareButton.addEventListener('click', async () => { if (!generatedName) return; canvas.toBlob(async (blob) => { const file = new File([blob], 'naatilevide-instagram-story.png', { type: 'image/png' }); if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) { try { await navigator.share({ title: 'Share NaatilEvide.in', text: 'Discover beautiful places across Kerala.', files: [file] }); status.textContent = 'Share sheet opened. Choose Instagram to continue your Story.'; } catch (error) { if (error.name !== 'AbortError') status.textContent = 'Sharing is unavailable here. Use Download image instead.'; } } else { downloadButton.click(); status.textContent = 'Direct sharing is unavailable on this browser, so the image was downloaded instead.'; } }, 'image/png'); });
+  })();
+</script>
+<script id="pwa-install-script">
+  (() => {
+    const installPrompt = document.getElementById('installPrompt');
+    const installButton = document.getElementById('installAppButton');
+    const dismissButton = document.getElementById('dismissInstallButton');
+    let deferredPrompt = null;
+    const isMobile = window.matchMedia('(max-width: 767px)').matches && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    const dismissedUntil = Number(localStorage.getItem('naatilevideInstallDismissedUntil') || 0);
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const hidePrompt = () => installPrompt?.classList.remove('is-visible');
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    if (!isMobile || isStandalone || dismissedUntil > Date.now()) return;
+
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      deferredPrompt = event;
+      window.setTimeout(() => installPrompt?.classList.add('is-visible'), 1400);
+    });
+    installButton?.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      hidePrompt();
+    });
+    dismissButton?.addEventListener('click', () => {
+      localStorage.setItem('naatilevideInstallDismissedUntil', String(Date.now() + 7 * 24 * 60 * 60 * 1000));
+      hidePrompt();
+    });
+    window.addEventListener('appinstalled', hidePrompt);
+  })();
+</script>
 </body>
 </html>
