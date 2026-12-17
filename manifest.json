@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "Naatilevide? – Kerala Travel Guide",
   "short_name": "Naatilevide",
   "description": "Discover beautiful places, hidden destinations and travel ideas across Kerala.",
@@ -9,10 +9,11 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "icon.svg",
+      "src": "app-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
   ]
 }
+
