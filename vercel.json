@@ -7,10 +7,7 @@
     { "source": "/contact.html", "destination": "/contact", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/privacy-policy", "destination": "/privacy-policy.html" },
-    { "source": "/terms", "destination": "/terms-and-conditions.html" },
-    { "source": "/copyright", "destination": "/copyright-disclaimer.html" },
-    { "source": "/contact", "destination": "/contact.html" }
+    { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
     {
