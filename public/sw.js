@@ -1,4 +1,4 @@
-const CACHE_NAME = 'naatilevide-shell-v1';
+const CACHE_NAME = 'naatilevide-shell-v2';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -17,6 +17,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const requestURL = new URL(event.request.url);
   if (requestURL.origin !== self.location.origin) return;
+  if (requestURL.pathname.startsWith('/api/')) return;
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;

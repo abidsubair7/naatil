@@ -721,56 +721,64 @@ export default function HomePage() {
                 ))}
               </div>
 
-              {/* Up Next Featured Card */}
+              {/* Up Next Featured Route Ticket */}
               <div className="app-section-kicker" style={{ marginTop: '18px' }}>Up next</div>
               <div className="up-next-card" onClick={() => openPlace(1)}>
-                <img
-                  src="/illustrations/up-next-hills.jpg"
-                  alt=""
-                  className="up-next-art"
-                  aria-hidden="true"
-                />
-                <div>
+                <div className="up-next-stamp">
+                  <img
+                    src="/illustrations/up-next-hills.jpg"
+                    alt=""
+                    className="up-next-art"
+                    aria-hidden="true"
+                  />
+                </div>
+                <div className="up-next-info">
+                  <span className="up-next-eyebrow">CURATED ROUTE · 4 STOPS</span>
                   <h2 className="up-next-title">Idukki misty hills tour</h2>
                   <div className="up-next-pills">
-                    <span className="pill-dark">14 districts</span>
+                    <span className="pill-dark" style={{ background: 'var(--app-green)' }}>14 districts</span>
                     <span className="pill-light">{places.length} spots</span>
                   </div>
-                  <div className="up-next-sub">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" />
-                      <circle cx="12" cy="10" r="2.2" />
-                    </svg>
-                    4 stops, starts at Kanthalloor
+                  <div className="up-next-trail" aria-label="Route stops: Kanthalloor, Munnar, Vagamon">
+                    <span><i style={{ background: '#2563eb' }} />Kanthalloor</span>
+                    <b aria-hidden="true" />
+                    <span><i style={{ background: '#f0784b' }} />Munnar</span>
+                    <b aria-hidden="true" />
+                    <span><i style={{ background: '#124b3f' }} />Vagamon</span>
                   </div>
                 </div>
-                <MiniRouteMap />
+                <div className="up-next-map-wrap">
+                  <MiniRouteMap />
+                  <span className="up-next-map-tag">Route</span>
+                </div>
               </div>
 
-              {/* Daily Naatilevide? Challenge Teaser */}
-              <div className="daily-teaser-card" onClick={() => setActiveTab('play')}>
-                <div>
-                  <h4>Daily Naatilevide? Game</h4>
-                  <p>Guess today&apos;s Kerala destination &amp; build your daily streak</p>
+              <div className="feature-banners-row">
+                {/* Daily Naatilevide? Challenge Teaser */}
+                <div className="daily-teaser-card" onClick={() => setActiveTab('play')}>
+                  <div>
+                    <h4>Daily Naatilevide? Game</h4>
+                    <p>Guess today&apos;s Kerala destination &amp; build your daily streak</p>
+                  </div>
+                  <button type="button" className="daily-teaser-cta">
+                    Play now
+                  </button>
                 </div>
-                <button type="button" className="daily-teaser-cta">
-                  Play now
-                </button>
-              </div>
 
-              {/* Personalized Kerala Wrapped Reel */}
-              <div className="wrapped-entry-card" onClick={() => setWrappedOpen(true)}>
-                <div>
-                  <h4>
-                    {userProfile?.name && userProfile.name !== 'Traveller'
-                      ? `${userProfile.name}'s Kerala Wrapped`
-                      : 'Your Kerala Wrapped'}
-                  </h4>
-                  <p>Animated story cards built from your saved, viewed &amp; game stats</p>
+                {/* Personalized Kerala Wrapped Reel */}
+                <div className="wrapped-entry-card" onClick={() => setWrappedOpen(true)}>
+                  <div>
+                    <h4>
+                      {userProfile?.name && userProfile.name !== 'Traveller'
+                        ? `${userProfile.name}'s Kerala Wrapped`
+                        : 'Your Kerala Wrapped'}
+                    </h4>
+                    <p>Animated story cards built from your saved, viewed &amp; game stats</p>
+                  </div>
+                  <button type="button" className="wrapped-entry-pill">
+                    Watch reel
+                  </button>
                 </div>
-                <button type="button" className="wrapped-entry-pill">
-                  Watch reel
-                </button>
               </div>
 
               {/* Hidden Kerala Avatar Cluster ("Your people were here" style) */}
@@ -910,6 +918,20 @@ export default function HomePage() {
                   </button>
                 </div>
               )}
+
+              <footer className="app-footer" style={{ justifyContent: 'center' }}>
+                <span>
+                  Developed by{' '}
+                  <a
+                    href="https://www.abidsubair.pro"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ fontWeight: 700, color: 'var(--app-green)' }}
+                  >
+                    Abid Subair
+                  </a>
+                </span>
+              </footer>
           </div>
         )}
 
@@ -939,7 +961,146 @@ export default function HomePage() {
                     ))}
                   </div>
                 ) : (
-                  <p>No saved places yet. Tap ♡ on any place to save it.</p>
+                  <div className="favs-empty-state">
+                    <div className="favs-bino-wrap" aria-hidden="true">
+                      <svg
+                        className="favs-bino-svg"
+                        viewBox="0 0 360 220"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <defs>
+                          <clipPath id="favsLensLeft">
+                            <circle cx="132" cy="116" r="39" />
+                          </clipPath>
+                          <clipPath id="favsLensRight">
+                            <circle cx="228" cy="116" r="39" />
+                          </clipPath>
+                        </defs>
+
+                        <g className="favs-character-group">
+                          {/* Cap */}
+                          <path
+                            d="M126 66C132 32 154 20 180 20C206 20 228 32 234 66H126Z"
+                            fill="#0EB553"
+                          />
+                          {/* Hair bangs */}
+                          <path
+                            d="M154 58C158 48 168 48 172 56C177 47 187 47 192 56C197 49 206 51 208 60Z"
+                            fill="#1F3B2C"
+                          />
+
+                          {/* Face */}
+                          <ellipse cx="180" cy="122" rx="46" ry="52" fill="#FAD09E" />
+                          {/* Nose bridge */}
+                          <path
+                            d="M177 116C177 124 183 124 183 116"
+                            stroke="#E29E6B"
+                            strokeWidth="3"
+                            strokeLinecap="round"
+                          />
+                          {/* Smile / lips */}
+                          <path
+                            d="M170 140C173 136 177 137 180 139C183 137 187 136 190 140C186 147 174 147 170 140Z"
+                            fill="#F4845F"
+                          />
+
+                          {/* Binocular Group (animated) */}
+                          <g className="favs-bino-group">
+                            {/* Left Hand */}
+                            <path
+                              d="M132 62C112 58 92 68 78 86C62 107 62 138 74 156C88 176 118 178 138 166L146 150V76L132 62Z"
+                              fill="#FAD09E"
+                            />
+                            {/* Left Hand Fingers & Nails */}
+                            <rect x="86" y="65" width="22" height="22" rx="11" fill="#FAD09E" />
+                            <ellipse cx="97" cy="70" rx="8" ry="4.5" fill="#F4845F" />
+                            <rect x="106" y="57" width="22" height="23" rx="11" fill="#FAD09E" />
+                            <ellipse cx="117" cy="62" rx="8" ry="4.5" fill="#F4845F" />
+                            <rect x="125" y="55" width="21" height="22" rx="10.5" fill="#FAD09E" />
+                            <ellipse cx="135" cy="60" rx="7.5" ry="4.5" fill="#F4845F" />
+
+                            {/* Right Hand */}
+                            <path
+                              d="M228 62C248 58 268 68 282 86C298 107 298 138 286 156C272 176 242 178 222 166L214 150V76L228 62Z"
+                              fill="#FAD09E"
+                            />
+                            {/* Right Hand Fingers & Nails */}
+                            <rect x="214" y="55" width="21" height="22" rx="10.5" fill="#FAD09E" />
+                            <ellipse cx="225" cy="60" rx="7.5" ry="4.5" fill="#F4845F" />
+                            <rect x="232" y="57" width="22" height="23" rx="11" fill="#FAD09E" />
+                            <ellipse cx="243" cy="62" rx="8" ry="4.5" fill="#F4845F" />
+                            <rect x="252" y="65" width="22" height="22" rx="11" fill="#FAD09E" />
+                            <ellipse cx="263" cy="70" rx="8" ry="4.5" fill="#F4845F" />
+
+                            {/* Binoculars Bridge & Frame */}
+                            <rect x="160" y="88" width="40" height="28" rx="10" fill="#4E2724" />
+                            <circle cx="180" cy="94" r="10" fill="#6D3B35" stroke="#4E2724" strokeWidth="3" />
+                            <circle cx="180" cy="94" r="4" fill="#3B1B18" />
+
+                            {/* Left Barrel */}
+                            <circle cx="132" cy="116" r="48" fill="#4E2724" />
+                            <circle cx="132" cy="116" r="41" fill="#6D3B35" />
+
+                            {/* Right Barrel */}
+                            <circle cx="228" cy="116" r="48" fill="#4E2724" />
+                            <circle cx="228" cy="116" r="41" fill="#6D3B35" />
+
+                            {/* Left Lens Scene */}
+                            <g clipPath="url(#favsLensLeft)">
+                              <rect x="90" y="74" width="84" height="84" fill="#D7F5A8" />
+                              <g className="favs-bino-pan">
+                                <g className="favs-bino-clouds">
+                                  <ellipse cx="145" cy="95" rx="14" ry="7" fill="#FFFFFF" />
+                                  <ellipse cx="152" cy="97" rx="10" ry="6" fill="#FFFFFF" />
+                                </g>
+                                <rect x="80" y="114" width="104" height="30" fill="#5A8DEE" />
+                                <g className="favs-bino-waves">
+                                  <path d="M104 123Q114 120 124 123" stroke="#9AC0FF" strokeWidth="2" strokeLinecap="round" />
+                                  <path d="M138 127Q148 124 158 127" stroke="#9AC0FF" strokeWidth="2" strokeLinecap="round" />
+                                </g>
+                                <path d="M80 128C105 124 126 135 144 139C156 142 168 139 184 136V160H80V128Z" fill="#FFC83D" />
+                                {/* Palm tree in left lens */}
+                                <g className="favs-bino-palm">
+                                  <path d="M95 86C106 88 114 96 116 106C108 102 100 98 94 98Z" fill="#1D5E2A" />
+                                  <path d="M96 86C110 82 122 86 128 94C118 93 108 92 98 92Z" fill="#1D5E2A" />
+                                  <path d="M98 84C106 76 118 76 124 81C115 82 107 84 100 88Z" fill="#1D5E2A" />
+                                  <path d="M110 92C108 106 110 120 116 132" stroke="#1D5E2A" strokeWidth="5" strokeLinecap="round" />
+                                </g>
+                              </g>
+                              <rect className="favs-lens-glint" x="70" y="64" width="22" height="108" rx="11" fill="#FFFFFF" opacity="0.28" />
+                            </g>
+
+                            {/* Right Lens Scene */}
+                            <g clipPath="url(#favsLensRight)">
+                              <rect x="186" y="74" width="84" height="84" fill="#D7F5A8" />
+                              <g className="favs-bino-pan">
+                                <g className="favs-bino-clouds">
+                                  <ellipse cx="226" cy="94" rx="15" ry="7" fill="#FFFFFF" />
+                                  <ellipse cx="218" cy="96" rx="10" ry="6" fill="#FFFFFF" />
+                                </g>
+                                <rect x="176" y="114" width="104" height="30" fill="#5A8DEE" />
+                                <g className="favs-bino-waves">
+                                  <path d="M202 125Q212 122 222 125" stroke="#9AC0FF" strokeWidth="2" strokeLinecap="round" />
+                                  <path d="M236 122Q246 119 256 122" stroke="#9AC0FF" strokeWidth="2" strokeLinecap="round" />
+                                </g>
+                                <path d="M176 136C198 132 216 139 232 136C246 133 260 124 280 126V160H176V136Z" fill="#FFC83D" />
+                              </g>
+                              <rect className="favs-lens-glint" x="166" y="64" width="22" height="108" rx="11" fill="#FFFFFF" opacity="0.28" />
+                            </g>
+                          </g>
+                        </g>
+                      </svg>
+                    </div>
+                    <p className="favs-empty-text">No saved places yet. Tap ♡ on any place to save it.</p>
+                    <button
+                      type="button"
+                      className="favs-empty-cta"
+                      onClick={() => setActiveTab('explore')}
+                    >
+                      Explore Kerala places
+                    </button>
+                  </div>
                 )}
               </div>
 
@@ -962,7 +1123,103 @@ export default function HomePage() {
                     ))}
                   </div>
                 ) : (
-                  <p>No recently viewed places yet.</p>
+                  <div className="favs-empty-state">
+                    <div className="favs-bino-wrap" aria-hidden="true">
+                      <svg
+                        className="favs-bino-svg"
+                        viewBox="0 0 360 220"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <defs>
+                          <clipPath id="recentPhotoClip">
+                            <rect x="194" y="42" width="84" height="68" rx="8" />
+                          </clipPath>
+                        </defs>
+
+                        {/* Folded Travel Map Base */}
+                        <g className="recent-map-group">
+                          <path d="M58 66L118 50V162L58 178V66Z" fill="#D7F5A8" stroke="#124B3F" strokeWidth="3.5" strokeLinejoin="round" />
+                          <path d="M118 50L184 68V180L118 162V50Z" fill="#EFFAD6" stroke="#124B3F" strokeWidth="3.5" strokeLinejoin="round" />
+                          <path d="M184 68L244 52V164L184 180V68Z" fill="#D7F5A8" stroke="#124B3F" strokeWidth="3.5" strokeLinejoin="round" />
+
+                          {/* Winding Backwater & Trail on Map */}
+                          <path
+                            d="M74 140C96 122 108 102 128 112C146 121 158 148 178 136C198 124 210 98 228 108"
+                            stroke="#5A8DEE"
+                            strokeWidth="6"
+                            strokeLinecap="round"
+                            opacity="0.7"
+                          />
+                          <path
+                            className="recent-trail-dash"
+                            d="M78 96C98 86 112 108 134 102C154 96 168 124 190 118"
+                            stroke="#F4845F"
+                            strokeWidth="3.5"
+                            strokeLinecap="round"
+                            strokeDasharray="6 6"
+                          />
+
+                          {/* Pulsing Map Pin */}
+                          <g className="recent-pin-group">
+                            <circle cx="192" cy="116" r="11" fill="#F4845F" opacity="0.24" />
+                            <path
+                              d="M192 92C184.8 92 179 97.8 179 105C179 114.5 192 126 192 126C192 126 205 114.5 205 105C205 97.8 199.2 92 192 92Z"
+                              fill="#F4845F"
+                              stroke="#4E2724"
+                              strokeWidth="2.5"
+                            />
+                            <circle cx="192" cy="105" r="4.5" fill="#FFFFFF" />
+                          </g>
+                        </g>
+
+                        {/* Floating Kerala Polaroid Card */}
+                        <g className="recent-photo-group">
+                          <rect x="186" y="34" width="100" height="106" rx="14" fill="#FFFFFF" stroke="#4E2724" strokeWidth="3.5" />
+                          <g clipPath="url(#recentPhotoClip)">
+                            <rect x="194" y="42" width="84" height="68" fill="#D7F5A8" />
+                            <circle cx="256" cy="58" r="9" fill="#FFC83D" />
+                            <ellipse cx="218" cy="56" rx="11" ry="5" fill="#FFFFFF" />
+                            <rect x="194" y="80" width="84" height="32" fill="#5A8DEE" />
+                            <path d="M194 84C212 72 232 76 248 86C260 93 270 86 278 82V112H194V84Z" fill="#0EB553" />
+                            <path d="M210 56C212 68 214 78 216 88" stroke="#1D5E2A" strokeWidth="4" strokeLinecap="round" />
+                            <path d="M198 56C205 52 214 54 218 60" stroke="#1D5E2A" strokeWidth="3.5" strokeLinecap="round" />
+                            <path d="M208 52C216 48 224 52 226 58" stroke="#1D5E2A" strokeWidth="3.5" strokeLinecap="round" />
+                            <rect className="favs-lens-glint" x="176" y="34" width="22" height="96" rx="11" fill="#FFFFFF" opacity="0.28" />
+                          </g>
+                          <rect x="202" y="120" width="44" height="6" rx="3" fill="#FAD09E" />
+                          <rect x="252" y="120" width="20" height="6" rx="3" fill="#E5EFE8" />
+                        </g>
+
+                        {/* Pocket Compass / History Clock */}
+                        <g className="recent-compass-group">
+                          <rect x="103" y="110" width="14" height="10" rx="4" fill="#4E2724" />
+                          <circle cx="110" cy="148" r="34" fill="#4E2724" />
+                          <circle cx="110" cy="148" r="27" fill="#FFFFFF" />
+                          <circle cx="110" cy="148" r="22" fill="#EFFAD6" />
+                          {/* Tick marks */}
+                          <circle cx="110" cy="130" r="2" fill="#124B3F" />
+                          <circle cx="128" cy="148" r="2" fill="#124B3F" />
+                          <circle cx="110" cy="166" r="2" fill="#124B3F" />
+                          <circle cx="92" cy="148" r="2" fill="#124B3F" />
+                          {/* Animated Compass Needle */}
+                          <g className="recent-compass-needle">
+                            <polygon points="110,131 115,148 105,148" fill="#F4845F" />
+                            <polygon points="110,165 115,148 105,148" fill="#124B3F" />
+                            <circle cx="110" cy="148" r="4" fill="#4E2724" />
+                          </g>
+                        </g>
+                      </svg>
+                    </div>
+                    <p className="favs-empty-text">No recently viewed places yet.</p>
+                    <button
+                      type="button"
+                      className="favs-empty-cta"
+                      onClick={() => setActiveTab('explore')}
+                    >
+                      Discover a spot
+                    </button>
+                  </div>
                 )}
               </div>
             </div>
@@ -1104,7 +1361,7 @@ export default function HomePage() {
                           <a
                             href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(lat + ',' + lon)}`}
                             target="_blank"
-                            rel="noopener"
+                            rel="noopener noreferrer"
                             style={{ fontWeight: 700 }}
                           >
                             Directions ↗
@@ -1162,7 +1419,7 @@ export default function HomePage() {
                           : mapsSearch(`${cat} in Kerala`)
                       }
                       target="_blank"
-                      rel="noopener"
+                      rel="noopener noreferrer"
                     >
                       Nearby {cat} ↗
                     </a>
@@ -1190,7 +1447,7 @@ export default function HomePage() {
                 <a
                   className="btn-pill-dark"
                   target="_blank"
-                  rel="noopener"
+                  rel="noopener noreferrer"
                   href={webSearch(`${selectedSeasonPlace?.name} ${selectedSeasonPlace?.district} Kerala weather forecast today`)}
                 >
                   Check current weather ↗
@@ -1228,7 +1485,7 @@ export default function HomePage() {
                 <a
                   className="btn-pill-dark"
                   target="_blank"
-                  rel="noopener"
+                  rel="noopener noreferrer"
                   href={mapsSearch(`${foodType} in ${foodDistrict === 'All' ? 'Kerala' : foodDistrict}, Kerala`)}
                 >
                   Find local food ↗
@@ -1264,7 +1521,7 @@ export default function HomePage() {
                   <a
                     className="btn-pill-dark"
                     target="_blank"
-                    rel="noopener"
+                    rel="noopener noreferrer"
                     href={mapsSearch(`${activityType} in ${activityDistrict === 'All' ? 'Kerala' : activityDistrict}, Kerala`)}
                   >
                     Explore activities ↗
@@ -1272,7 +1529,7 @@ export default function HomePage() {
                   <a
                     className="btn-pill-light"
                     target="_blank"
-                    rel="noopener"
+                    rel="noopener noreferrer"
                     href={webSearch(`Kerala festivals events ${eventDistrict === 'All' ? '' : eventDistrict} ${eventMonth || ''}`)}
                   >
                     Find events ↗
@@ -1290,7 +1547,7 @@ export default function HomePage() {
                     key={p.id}
                     className="photo-story-card"
                     target="_blank"
-                    rel="noopener"
+                    rel="noopener noreferrer"
                     href={mapsSearch('viewpoints photography spots near ' + p.name + ' Kerala')}
                   >
                     <img src={p.image} alt={p.name} loading="lazy" />
@@ -1370,7 +1627,7 @@ export default function HomePage() {
                 <a
                   href="https://buymeacoffee.com/abidsubair"
                   target="_blank"
-                  rel="noopener"
+                  rel="noopener noreferrer"
                   className="btn-pill-light"
                 >
                   Buy us a chai ↗
@@ -1381,8 +1638,8 @@ export default function HomePage() {
                 <Link to="/terms">Terms</Link>
                 <Link to="/copyright">Copyright</Link>
                 <Link to="/contact">Contact</Link>
-                <a href="https://abidsubair.vercel.app/" target="_blank" rel="noopener noreferrer">
-                  Abid Subair
+                <a href="https://www.abidsubair.pro" target="_blank" rel="noopener noreferrer">
+                  Developed by <strong>Abid Subair</strong>
                 </a>
               </div>
             </footer>

@@ -38,7 +38,12 @@ export default function LegalLayout({ title, children }) {
             style={{ display: 'block', width: '160px', height: '37px', objectFit: 'contain', objectPosition: 'left center' }}
           />
         </Link>
-        <span>© 2026 Naatilevide. All rights reserved.</span>
+        <span>
+          © 2026 Naatilevide. All rights reserved. · Developed by{' '}
+          <a href="https://www.abidsubair.pro" target="_blank" rel="noopener noreferrer" style={{ fontWeight: 700 }}>
+            Abid Subair
+          </a>
+        </span>
       </footer>
     </div>
   );

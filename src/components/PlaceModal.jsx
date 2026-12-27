@@ -188,7 +188,7 @@ export default function PlaceModal({ place, userCoordinates, isSaved, onToggleSa
                   id="directionLink"
                   href={`https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`}
                   target="_blank"
-                  rel="noopener"
+                  rel="noopener noreferrer"
                 >
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <polygon points="3 11 22 2 13 21 11 13 3 11" />
