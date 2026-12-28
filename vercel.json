@@ -7,6 +7,8 @@
     { "source": "/contact.html", "destination": "/contact", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/api/wrapped/:year/:action", "destination": "/api/wrapped?year=:year&action=:action" },
+    { "source": "/api/wrapped/:year", "destination": "/api/wrapped?year=:year" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ],
   "headers": [

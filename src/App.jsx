@@ -4,12 +4,17 @@ import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsPage from './pages/TermsPage';
 import CopyrightPage from './pages/CopyrightPage';
 import ContactPage from './pages/ContactPage';
+import Wrapped2026Page from './pages/Wrapped2026Page';
+import WrappedLivePage from './pages/WrappedLivePage';
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/wrapped" element={<WrappedLivePage />} />
+        <Route path="/wrapped/2026" element={<Wrapped2026Page />} />
+        <Route path="/wrapped/2026/:username" element={<Wrapped2026Page />} />
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/copyright" element={<CopyrightPage />} />

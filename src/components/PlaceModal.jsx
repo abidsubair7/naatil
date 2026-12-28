@@ -11,7 +11,16 @@ export function distanceKm(lat1, lon1, lat2, lon2) {
   return 2 * earthRadius * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-export default function PlaceModal({ place, userCoordinates, isSaved, onToggleSave, onClose, onShare }) {
+export default function PlaceModal({
+  place,
+  userCoordinates,
+  isSaved,
+  isVisited,
+  onToggleSave,
+  onToggleVisited,
+  onClose,
+  onShare,
+}) {
   const mapElRef = useRef(null);
   const mapInstanceRef = useRef(null);
 
@@ -195,6 +204,15 @@ export default function PlaceModal({ place, userCoordinates, isSaved, onToggleSa
                   </svg>
                   <span>Get directions</span>
                 </a>
+                <button
+                  type="button"
+                  className="detail-share-btn"
+                  id="modalVisited"
+                  onClick={() => onToggleVisited && onToggleVisited(place.id)}
+                  style={isVisited ? { background: '#124b3f', color: '#fff', borderColor: '#124b3f' } : undefined}
+                >
+                  <span>{isVisited ? '✓ Visited' : 'Mark Visited (+20 XP)'}</span>
+                </button>
                 <button
                   type="button"
                   className="detail-share-btn"

@@ -1,5 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import {
+  isPlaceVisited,
+  recordPlaceSave,
+  recordPlaceView,
+  toggleVerifiedVisit,
+} from '../utils/wrappedEngine';
 import { places, districts } from '../data/places';
 import InstallPrompt from '../components/InstallPrompt';
 import KeralaMap from '../components/KeralaMap';
@@ -57,6 +63,7 @@ function readStore(key, fallback = []) {
 }
 
 export default function HomePage() {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('explore'); // 'explore' | 'map' | 'favs' | 'plan'
   const [activeCategory, setActiveCategory] = useState('All');
   const [activeDistrict, setActiveDistrict] = useState('All');
@@ -79,6 +86,7 @@ export default function HomePage() {
   });
 
   const [modalPlaceId, setModalPlaceId] = useState(null);
+  const [visitTick, setVisitTick] = useState(0);
   const [userProfile, setUserProfile] = useState(() => readStore('naatilevide-profile', null));
   const [profileOpen, setProfileOpen] = useState(false);
   const [wrappedOpen, setWrappedOpen] = useState(false);
@@ -146,12 +154,24 @@ export default function HomePage() {
       const exists = prev.includes(id);
       const next = exists ? prev.filter((x) => x !== id) : [...prev, id];
       localStorage.setItem('naatilevide-saved', JSON.stringify(next));
-      showToast(exists ? 'Removed from favourites' : 'Added to favourites');
+      recordPlaceSave(id, !exists);
+      showToast(exists ? 'Removed from favourites' : 'Added to favourites (+5 XP)');
       return next;
     });
   };
 
+  const handleToggleVisited = (id) => {
+    const res = toggleVerifiedVisit(id, Boolean(userCoordinates));
+    setVisitTick((t) => t + 1);
+    if (res.visited) {
+      showToast(res.xpGained > 0 ? `Marked visited! +${res.xpGained} XP` : 'Marked as visited');
+    } else {
+      showToast('Removed visited mark');
+    }
+  };
+
   const openPlace = (id) => {
+    recordPlaceView(id);
     setRecentIds((prev) => {
       const next = [id, ...prev.filter((x) => x !== id)].slice(0, 8);
       localStorage.setItem('naatilevide-recent', JSON.stringify(next));
@@ -765,18 +785,18 @@ export default function HomePage() {
                   </button>
                 </div>
 
-                {/* Personalized Kerala Wrapped Reel */}
-                <div className="wrapped-entry-card" onClick={() => setWrappedOpen(true)}>
+                {/* Personalized Kerala Wrapped 2026 */}
+                <div className="wrapped-entry-card" onClick={() => navigate('/wrapped/2026/')}>
                   <div>
                     <h4>
                       {userProfile?.name && userProfile.name !== 'Traveller'
-                        ? `${userProfile.name}'s Kerala Wrapped`
-                        : 'Your Kerala Wrapped'}
+                        ? `${userProfile.name}'s Kerala Wrapped 2026`
+                        : 'Your Kerala Wrapped 2026'}
                     </h4>
-                    <p>Animated story cards built from your saved, viewed &amp; game stats</p>
+                    <p>7-slide interactive story, travel personality &amp; shareable poster</p>
                   </div>
                   <button type="button" className="wrapped-entry-pill">
-                    Watch reel
+                    Reveal 2026
                   </button>
                 </div>
               </div>
@@ -1713,7 +1733,9 @@ export default function HomePage() {
         place={modalPlace}
         userCoordinates={userCoordinates}
         isSaved={modalPlace ? savedSet.has(modalPlace.id) : false}
+        isVisited={modalPlace ? (visitTick >= 0 && isPlaceVisited(modalPlace.id)) : false}
         onToggleSave={toggleSave}
+        onToggleVisited={handleToggleVisited}
         onClose={() => setModalPlaceId(null)}
         onShare={sharePlace}
       />
