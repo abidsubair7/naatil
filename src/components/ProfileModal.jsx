@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { districts } from '../data/places';
 import AvatarBadge, { AVATARS } from './AvatarGraphic';
+import TravelerCard3D from './TravelerCard3D';
+import { computeWrappedData, WRAPPED_YEAR } from '../utils/wrappedEngine';
 
 export default function ProfileModal({
   open,
@@ -36,6 +38,8 @@ export default function ProfileModal({
 
   if (!open) return null;
 
+  const wrappedInfo = computeWrappedData(WRAPPED_YEAR);
+
   const handleSubmit = (e) => {
     e.preventDefault();
     onSaveProfile({
@@ -62,17 +66,24 @@ export default function ProfileModal({
           ×
         </button>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '18px' }}>
-          <AvatarBadge avatarId={avatarId} name={name} size={58} />
-          <div>
-            <h2 id="profileTitle" style={{ margin: '0 0 2px', fontFamily: 'var(--font-serif)', fontSize: '24px' }}>
-              {profile?.name || 'Traveller'}
-            </h2>
-            <span style={{ fontSize: '12px', color: 'var(--app-muted)', fontWeight: 600 }}>
-              {homeDistrict === 'All' ? 'Exploring all of Kerala' : `From ${homeDistrict}, Kerala`}
-            </span>
-          </div>
-        </div>
+        <h2 id="profileTitle" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
+          {profile?.name || 'Traveller'} Profile
+        </h2>
+
+        <TravelerCard3D
+          name={name || profile?.name || 'Traveller'}
+          avatarId={avatarId}
+          homeDistrict={homeDistrict}
+          personalityName={wrappedInfo.personality.name}
+          totalXP={wrappedInfo.stats.totalXP}
+          savedCount={savedPlaces.length}
+          verifiedCount={wrappedInfo.stats.totalVerifiedExplored}
+          districtsCount={wrappedInfo.stats.districtsExploredCount}
+          badgesCount={wrappedInfo.achievements.filter((a) => a.earned).length}
+          year={WRAPPED_YEAR}
+          onPrimaryAction={onOpenWrapped}
+          primaryLabel="View 2026 Wrapped"
+        />
 
         <div
           style={{

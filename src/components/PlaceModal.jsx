@@ -195,7 +195,7 @@ export default function PlaceModal({
                 <a
                   className="detail-primary-cta"
                   id="directionLink"
-                  href={`https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`}
+                  href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${place.name}, ${place.district}, Kerala, India`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >

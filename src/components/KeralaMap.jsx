@@ -36,7 +36,8 @@ export default function KeralaMap({ places, userCoordinates, onSelectPlace }) {
       mapInstanceRef.current = null;
     }
 
-    const map = window.L.map(container, { scrollWheelZoom: true, zoomControl: false }).setView([10.35, 76.35], 7);
+    const map = window.L.map(container, { scrollWheelZoom: true, zoomControl: true }).setView([10.35, 76.35], 8);
+    map.zoomControl?.setPosition('topright');
     mapInstanceRef.current = map;
 
     window.L.tileLayer(

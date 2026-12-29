@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import AvatarBadge from '../components/AvatarGraphic';
+import TravelerCard3D from '../components/TravelerCard3D';
 import { districts } from '../data/places';
 import {
   WRAPPED_YEAR,
@@ -68,38 +68,48 @@ export default function WrappedLivePage() {
           </div>
         </header>
 
-        {/* Profile & Personality Banner */}
+        {/* Interactive 3D Traveler Card + Controls */}
         <div className="w-story-card" style={{ marginBottom: 20 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <AvatarBadge avatarId={liveData.avatarId} name={liveData.name} size={68} />
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', alignItems: 'center', gap: 20 }}>
+            <TravelerCard3D
+              name={liveData.name}
+              avatarId={liveData.avatarId}
+              homeDistrict={liveData.homeDistrict}
+              personalityName={liveData.personality.name}
+              totalXP={liveData.stats.totalXP}
+              savedCount={liveData.stats.totalSaved}
+              verifiedCount={liveData.stats.totalVerifiedExplored}
+              districtsCount={liveData.stats.districtsExploredCount}
+              year={selectedYear}
+            />
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <div>
                 <h1 style={{ margin: '0 0 4px', fontFamily: 'var(--font-serif)', fontSize: 28 }}>{liveData.name}</h1>
                 <div style={{ fontWeight: 800, color: '#FF7548', fontSize: 14 }}>
                   {liveData.personality.name} · {liveData.stats.totalXP} XP
                 </div>
               </div>
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-              {availableYears.map((yr) => (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                {availableYears.map((yr) => (
+                  <button
+                    key={yr}
+                    type="button"
+                    className={`w-chip-btn${selectedYear === yr ? ' active' : ''}`}
+                    onClick={() => setSelectedYear(yr)}
+                  >
+                    {yr}
+                  </button>
+                ))}
                 <button
-                  key={yr}
                   type="button"
-                  className={`w-chip-btn${selectedYear === yr ? ' active' : ''}`}
-                  onClick={() => setSelectedYear(yr)}
+                  className="w-chip-btn"
+                  disabled={privacyBusy}
+                  onClick={handleTogglePrivacy}
                 >
-                  {yr}
+                  {isPublic ? 'Public Sharing: ON' : 'Public Sharing: PRIVATE'}
                 </button>
-              ))}
-              <button
-                type="button"
-                className="w-chip-btn"
-                disabled={privacyBusy}
-                onClick={handleTogglePrivacy}
-              >
-                {isPublic ? 'Public Sharing: ON' : 'Public Sharing: PRIVATE'}
-              </button>
+              </div>
             </div>
           </div>
         </div>

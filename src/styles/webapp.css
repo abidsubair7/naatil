@@ -1631,9 +1631,414 @@ a {
   .recent-photo-group,
   .recent-compass-needle,
   .recent-pin-group,
-  .recent-trail-dash {
+  .recent-trail-dash,
+  .tcard-boat-float {
     animation: none;
   }
+  .tcard-3d-rotator {
+    transition: none;
+  }
+}
+
+/* Vertical Glassmorphic 3D Profile Card */
+.tcard-scene {
+  perspective: 1200px;
+  width: 100%;
+  max-width: 310px;
+  margin: 0 auto 18px;
+}
+
+.tcard-3d-rotator {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.tcard-3d-rotator:active {
+  cursor: grabbing;
+}
+
+.tcard-glass-card {
+  position: relative;
+  width: 100%;
+  padding: 4px;
+  border-radius: 34px;
+  background: #ffffff;
+  box-shadow: 0 24px 52px rgba(15, 23, 42, 0.28);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.tcard-face-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+.tcard-back-inner {
+  height: 100%;
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(155deg, #0f5a4a 0%, #0d2b2b 45%, #091316 100%);
+  color: #ffffff;
+}
+
+.tcard-back-topbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tcard-flip-btn {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+}
+
+.tcard-back-body {
+  position: relative;
+  z-index: 3;
+  margin: 12px 0;
+}
+
+.tcard-back-title {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+
+.tcard-back-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffc400;
+  margin-bottom: 16px;
+}
+
+.tcard-back-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.tcard-back-cell {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.tcard-back-cell strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffc400;
+}
+
+.tcard-back-cell span {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.tcard-back-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.tcard-glass-inner {
+  position: relative;
+  width: 100%;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #091316;
+  isolation: isolate;
+  clip-path: inset(0 round 30px);
+  -webkit-clip-path: inset(0 round 30px);
+}
+
+.tcard-art-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tcard-scene-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tcard-boat-float {
+  animation: tcardFloatB 5s ease-in-out infinite;
+}
+
+.tcard-top-row {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tcard-rank-pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 196, 0, 0.92);
+  color: #151515;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+.tcard-top-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(9, 19, 22, 0.62);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.tcard-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px #4ade80;
+}
+
+@keyframes tcardFloatB {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+.tcard-bg-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 19, 22, 0) 0%,
+    rgba(9, 19, 22, 0.64) 44%,
+    rgba(9, 19, 22, 0.96) 72%,
+    #091316 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  mask-image: linear-gradient(180deg, transparent 24%, black 56%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 24%, black 56%);
+  pointer-events: none;
+}
+
+.tcard-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 30%),
+    rgba(255, 255, 255, 0.26),
+    transparent 52%
+  );
+  z-index: 2;
+}
+
+.tcard-content {
+  position: relative;
+  z-index: 3;
+  padding: 78px 20px 20px;
+  color: #ffffff;
+}
+
+.tcard-avatar-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, #ffc400, #ff7548, #7dd3f7);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
+  margin-bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tcard-user-name {
+  margin: 0 0 3px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.tcard-user-sub {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.tcard-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.tcard-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 5px 12px 5px 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.tcard-role-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f0784b, #ffc400);
+  color: #151515;
+  font-size: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tcard-plus-pill {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.tcard-xp-track-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tcard-xp-track {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.tcard-xp-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffc400, #ff7548);
+}
+
+.tcard-xp-next {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.65);
+  white-space: nowrap;
+}
+
+.tcard-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.tcard-stat-mid {
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.tcard-stat-col strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.tcard-stat-col span {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.tcard-actions-row {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.tcard-icon-action {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.tcard-icon-action:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.tcard-primary-cta {
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #151515;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.16s ease;
+}
+
+.tcard-primary-cta:hover {
+  transform: translateY(-1px);
 }
 
 .app-field {
