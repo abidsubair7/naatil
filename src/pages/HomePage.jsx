@@ -16,6 +16,7 @@ import ProfileModal from '../components/ProfileModal';
 import DailyGame from '../components/DailyGame';
 import AvatarBadge from '../components/AvatarGraphic';
 import WrappedModal from '../components/WrappedModal';
+import NewYear2027Effect from '../components/NewYear2027Effect';
 import '../styles/webapp.css';
 
 const INITIAL_VISIBLE_PLACES = 24;
@@ -551,6 +552,7 @@ export default function HomePage() {
 
   return (
     <div className="app-shell">
+      <NewYear2027Effect />
       <InstallPrompt />
       {!userProfile && <OnboardingModal onComplete={handleOnboardingComplete} />}
 

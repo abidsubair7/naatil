@@ -2041,6 +2041,194 @@ a {
   transform: translateY(-1px);
 }
 
+/* Happy New Year 2027 Fireworks & Floating Pill */
+.ny2027-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1400;
+}
+
+.ny2027-hero-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1390;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+  padding: 20px;
+  animation: nyBigSequence 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ny2027-big-num {
+  font-family: var(--font-serif, 'Fraunces', Georgia, serif);
+  font-size: clamp(92px, 24vw, 210px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, #fff7e6 0%, #ffc400 48%, #ff7548 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 12px 32px rgba(18, 75, 63, 0.55)) drop-shadow(0 0 28px rgba(255, 196, 0, 0.45));
+}
+
+.ny2027-big-sub {
+  margin-top: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(18, 75, 63, 0.88);
+  border: 1.5px solid rgba(255, 196, 0, 0.78);
+  color: #fff7e6;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+@keyframes nyBigSequence {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  16% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  26% {
+    transform: scale(1);
+  }
+  78% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+.ny2027-pill {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1350;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(9, 36, 30, 0.95) 0%, rgba(18, 75, 63, 0.96) 55%, rgba(64, 30, 18, 0.94) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(255, 196, 0, 0.86);
+  box-shadow:
+    0 14px 36px rgba(10, 32, 27, 0.45),
+    0 0 26px rgba(255, 196, 0, 0.28);
+  color: #ffffff;
+  max-width: calc(100vw - 20px);
+  animation: nyPillDrop 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ny2027-emblem {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffc400, #ff7548);
+  color: #151515;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 900;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(255, 196, 0, 0.65);
+  animation: nyEmblemSpin 8s linear infinite;
+}
+
+.ny2027-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.ny2027-copy strong {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  background: linear-gradient(90deg, #fff7e6, #ffc400, #ff9f43);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+}
+
+.ny2027-copy span {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+  white-space: nowrap;
+}
+
+.ny2027-cta {
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffc400, #ff7548);
+  color: #151515;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(255, 117, 72, 0.4);
+}
+
+.ny2027-close {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+@keyframes nyEmblemSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nyPillDrop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -14px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny2027-pill,
+  .ny2027-emblem {
+    animation: none;
+  }
+}
+
 
 .app-field {
   display: block;
