@@ -265,7 +265,7 @@ export async function renderTravelerCardCanvas({
   verifiedCount = 0,
   districtsCount = 0,
   badgesCount = 0,
-  year = 2026,
+  year = 2027,
 }) {
   const width = 900;
   const height = 1220;
@@ -540,7 +540,7 @@ export async function renderTravelerCardCanvas({
   ctx.fill();
   ctx.fillStyle = '#151515';
   ctx.font = '900 25px "Plus Jakarta Sans", Arial, sans-serif';
-  ctx.fillText('Discover Kerala · naatilevide.in/wrapped/2026', ix + iw / 2, iy + ih - 76);
+  ctx.fillText('Discover Kerala · naatilevide.in/wrapped/2027', ix + iw / 2, iy + ih - 76);
   ctx.textAlign = 'left';
 
   ctx.restore();

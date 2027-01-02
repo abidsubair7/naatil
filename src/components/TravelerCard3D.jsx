@@ -21,7 +21,7 @@ export default function TravelerCard3D({
   verifiedCount = 0,
   districtsCount = 0,
   badgesCount = 0,
-  year = 2026,
+  year = 2027,
   onPrimaryAction,
   primaryLabel = `View ${year} Wrapped`,
 }) {

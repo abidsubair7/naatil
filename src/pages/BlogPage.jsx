@@ -47,8 +47,8 @@ export default function BlogPage() {
               <Link to="/" className="blog-nav-pill">
                 Explore Places
               </Link>
-              <Link to="/wrapped/2026/" className="blog-nav-pill">
-                Wrapped 2026
+              <Link to="/wrapped/2027/" className="blog-nav-pill">
+                Wrapped 2027
               </Link>
             </div>
           </div>

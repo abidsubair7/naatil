@@ -82,7 +82,7 @@ export default function ProfileModal({
           badgesCount={wrappedInfo.achievements.filter((a) => a.earned).length}
           year={WRAPPED_YEAR}
           onPrimaryAction={onOpenWrapped}
-          primaryLabel="View 2026 Wrapped"
+          primaryLabel="View 2027 Wrapped"
         />
 
         <div

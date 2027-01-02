@@ -1,7 +1,7 @@
 import { places, districts } from '../data/places';
 import { distanceKm } from '../components/PlaceModal';
 
-export const WRAPPED_YEAR = 2026;
+export const WRAPPED_YEAR = 2027;
 
 const STORAGE_ACTIVITY_KEY = 'naatilevide-activity';
 const STORAGE_XP_KEY = 'naatilevide-xp-ledger';

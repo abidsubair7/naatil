@@ -234,8 +234,8 @@ export default function Wrapped2026Page() {
           <div className="w-story-card" style={{ maxWidth: 480 }}>
             <h1 style={{ margin: '0 0 10px', fontFamily: 'var(--font-serif)' }}>Wrapped Unavailable</h1>
             <p style={{ margin: '0 0 18px', color: '#4b5563' }}>{publicError}</p>
-            <Link to="/wrapped/2026/" className="w-btn-primary">
-              View My 2026 Wrapped
+            <Link to="/wrapped/2027/" className="w-btn-primary">
+              View My 2027 Wrapped
             </Link>
           </div>
         </div>
@@ -251,7 +251,7 @@ export default function Wrapped2026Page() {
         <div className="w-blob w-blob-2" />
         <div className="w-landing-shell" style={{ justifyContent: 'center', alignItems: 'center', textAlign: 'center' }}>
           <div className="w-story-card" style={{ maxWidth: 520, padding: 32 }}>
-            <span className="w-year-badge">KERALA WRAPPED 2026</span>
+            <span className="w-year-badge">KERALA WRAPPED 2027</span>
             <h1 className="w-story-heading" style={{ fontSize: 34 }}>
               YOUR KERALA STORY IS WAITING.
             </h1>
@@ -362,9 +362,9 @@ export default function Wrapped2026Page() {
         <div key={slideIdx} className="w-story-body">
           {slideIdx === 0 && (
             <div style={{ textAlign: 'center' }}>
-              <div className="w-watermark-2026">2026</div>
-              <span className="w-year-badge">2026 REPLAY · NAATILEVIDE</span>
-              <h1 className="w-story-heading">2026 WAS YOUR YEAR OF EXPLORATION.</h1>
+              <div className="w-watermark-2026">2027</div>
+              <span className="w-year-badge">2027 REPLAY · NAATILEVIDE</span>
+              <h1 className="w-story-heading">2027 WAS YOUR YEAR OF EXPLORATION.</h1>
               <div className="w-replay-glass" style={{ maxWidth: 460, margin: '20px auto 0', textAlign: 'center' }}>
                 <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12 }}>
                   <div style={{ borderRadius: '50%', padding: 4, background: 'linear-gradient(135deg, #FFC400, #FF7548, #F5A5D0)' }}>
@@ -393,7 +393,7 @@ export default function Wrapped2026Page() {
               </div>
               <p style={{ margin: '0 0 16px', fontWeight: 700, fontSize: 15 }}>
                 {wrapped.stats.totalVerifiedExplored > 0
-                  ? 'Verified Kerala destinations explored in 2026'
+                  ? 'Verified Kerala destinations explored in 2027'
                   : 'Kerala destinations discovered so far'}
               </p>
               <div className="w-stat-grid">
@@ -493,7 +493,7 @@ export default function Wrapped2026Page() {
                 </div>
                 <div className="w-stat-box" style={{ background: '#C6DDA5' }}>
                   <span className="w-stat-num" style={{ fontSize: 28 }}>
-                    {wrapped.stats.activeMonth || '2026'}
+                    {wrapped.stats.activeMonth || '2027'}
                   </span>
                   <span className="w-stat-lbl">Most Active Month</span>
                 </div>
@@ -656,7 +656,7 @@ export default function Wrapped2026Page() {
                   <a
                     className="w-nav-btn"
                     style={{ textDecoration: 'none' }}
-                    href={`https://wa.me/?text=${encodeURIComponent(`Check out my Naatilevide Kerala Wrapped 2026! ${shareUrl}`)}`}
+                    href={`https://wa.me/?text=${encodeURIComponent(`Check out my Naatilevide Kerala Wrapped 2027! ${shareUrl}`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -733,13 +733,13 @@ export default function Wrapped2026Page() {
 
         <main className="w-landing-grid">
           <div>
-            <span className="w-year-badge">NAATILEVIDE · KERALA WRAPPED 2026</span>
+            <span className="w-year-badge">NAATILEVIDE · KERALA WRAPPED 2027</span>
             <h1 className="w-landing-title">
               YOUR KERALA.<br />
               <span>YOUR JOURNEY.</span><br />
-              YOUR 2026.
+              YOUR 2027.
             </h1>
-            <p className="w-landing-sub">Every place has a story. 2026 was yours.</p>
+            <p className="w-landing-sub">Every place has a story. 2027 was yours.</p>
             <p className="w-landing-desc">
               Discover the places you explored, memories you created, and destinations that made your year special.
             </p>
@@ -774,7 +774,7 @@ export default function Wrapped2026Page() {
 
         <footer style={{ fontSize: 12, opacity: 0.78, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
           <span>Naatilevide? · Every place has a story.</span>
-          <span>naatilevide.in/wrapped/2026/</span>
+          <span>naatilevide.in/wrapped/2027/</span>
         </footer>
       </div>
     </div>

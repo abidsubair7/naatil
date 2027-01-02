@@ -15,7 +15,9 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/wrapped" element={<WrappedLivePage />} />
-        <Route path="/wrapped/2026" element={<Wrapped2026Page />} />
+        <Route path="/wrapped/2027" element={<Wrapped2026Page />} />
+        <Route path="/wrapped/2027/:username" element={<Wrapped2026Page />} />
+        <Route path="/wrapped/2026" element={<Navigate to="/wrapped/2027" replace />} />
         <Route path="/wrapped/2026/:username" element={<Wrapped2026Page />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:slug" element={<BlogPostPage />} />

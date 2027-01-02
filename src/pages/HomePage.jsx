@@ -790,18 +790,18 @@ export default function HomePage() {
                   </button>
                 </div>
 
-                {/* Personalized Kerala Wrapped 2026 */}
-                <div className="wrapped-entry-card" onClick={() => navigate('/wrapped/2026/')}>
+                {/* Personalized Kerala Wrapped 2027 */}
+                <div className="wrapped-entry-card" onClick={() => navigate('/wrapped/2027/')}>
                   <div>
                     <h4>
                       {userProfile?.name && userProfile.name !== 'Traveller'
-                        ? `${userProfile.name}'s Kerala Wrapped 2026`
-                        : 'Your Kerala Wrapped 2026'}
+                        ? `${userProfile.name}'s Kerala Wrapped 2027`
+                        : 'Your Kerala Wrapped 2027'}
                     </h4>
                     <p>7-slide interactive story, travel personality &amp; shareable poster</p>
                   </div>
                   <button type="button" className="wrapped-entry-pill">
-                    Reveal 2026
+                    Reveal 2027
                   </button>
                 </div>
               </div>
@@ -1660,7 +1660,7 @@ export default function HomePage() {
               </div>
               <div className="app-footer-links">
                 <Link to="/blog">Travel Blog</Link>
-                <Link to="/wrapped/2026/">Wrapped 2026</Link>
+                <Link to="/wrapped/2027/">Wrapped 2027</Link>
                 <Link to="/privacy-policy">Privacy Policy</Link>
                 <Link to="/terms">Terms</Link>
                 <Link to="/copyright">Copyright</Link>
