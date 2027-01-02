@@ -6,6 +6,8 @@ import CopyrightPage from './pages/CopyrightPage';
 import ContactPage from './pages/ContactPage';
 import Wrapped2026Page from './pages/Wrapped2026Page';
 import WrappedLivePage from './pages/WrappedLivePage';
+import BlogPage from './pages/BlogPage';
+import BlogPostPage from './pages/BlogPostPage';
 
 export default function App() {
   return (
@@ -15,6 +17,8 @@ export default function App() {
         <Route path="/wrapped" element={<WrappedLivePage />} />
         <Route path="/wrapped/2026" element={<Wrapped2026Page />} />
         <Route path="/wrapped/2026/:username" element={<Wrapped2026Page />} />
+        <Route path="/blog" element={<BlogPage />} />
+        <Route path="/blog/:slug" element={<BlogPostPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/copyright" element={<CopyrightPage />} />

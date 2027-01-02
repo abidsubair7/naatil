@@ -16,7 +16,6 @@ import ProfileModal from '../components/ProfileModal';
 import DailyGame from '../components/DailyGame';
 import AvatarBadge from '../components/AvatarGraphic';
 import WrappedModal from '../components/WrappedModal';
-import NewYear2027Effect from '../components/NewYear2027Effect';
 import '../styles/webapp.css';
 
 const INITIAL_VISIBLE_PLACES = 24;
@@ -141,6 +140,11 @@ export default function HomePage() {
 
   useEffect(() => {
     document.title = 'Naatilevide? – Explore Kerala Tourism, Hidden Places & Travel Destinations';
+    const params = new URLSearchParams(window.location.search);
+    const placeParam = Number(params.get('place'));
+    if (placeParam && places.some((p) => p.id === placeParam)) {
+      setModalPlaceId(placeParam);
+    }
   }, []);
 
   const showToast = (message) => {
@@ -552,7 +556,6 @@ export default function HomePage() {
 
   return (
     <div className="app-shell">
-      <NewYear2027Effect />
       <InstallPrompt />
       {!userProfile && <OnboardingModal onComplete={handleOnboardingComplete} />}
 
@@ -1656,6 +1659,8 @@ export default function HomePage() {
                 </a>
               </div>
               <div className="app-footer-links">
+                <Link to="/blog">Travel Blog</Link>
+                <Link to="/wrapped/2026/">Wrapped 2026</Link>
                 <Link to="/privacy-policy">Privacy Policy</Link>
                 <Link to="/terms">Terms</Link>
                 <Link to="/copyright">Copyright</Link>
